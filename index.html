@@ -1593,6 +1593,28 @@ button.escuela-icon:hover {
   outline-offset: 6px;
   border-radius: 8px;
 }
+.insignias-swipe {
+  display: none;
+  align-items: center; gap: 0.8rem;
+  margin-top: 1rem;
+}
+.insignias-bar {
+  flex: 1; height: 3px; border-radius: 3px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+.insignias-bar span {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(to right, var(--primary), var(--accent));
+  border-radius: 3px;
+  transition: width 0.15s linear, margin-left 0.15s linear;
+}
+.insignias-count {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
 /* ── LIGHTBOX ── */
 #lightbox {
   display: none; position: fixed; inset: 0;
@@ -4070,7 +4092,27 @@ footer {
   .section-subtitle { white-space: normal; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; text-align: center; }
-  .insignias-grid { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); }
+  /* Insignias en móvil: carrusel de 2 filas que se desliza horizontalmente, con imán
+     (scroll-snap) por columna y la siguiente columna asomada para invitar a deslizar. */
+  .insignias-grid {
+    --ins-gap: 0.9rem;
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 1.2rem - 3 * var(--ins-gap)) / 3.4);
+    gap: var(--ins-gap);
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.2rem;
+    overscroll-behavior-x: contain;
+    margin-left: -1.2rem; margin-right: -1.2rem;
+    padding: 0.6rem 1.2rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .insignias-grid::-webkit-scrollbar { display: none; }
+  .insignia-item { scroll-snap-align: start; }
+  .insignias-swipe { display: flex; }
   .blogs-tabs { overflow-x: auto; }
 }
 </style>
@@ -4318,6 +4360,11 @@ footer {
 
     <div class="escuelas-insignias-divider"></div>
     <div class="insignias-grid" id="insigniasGrid"></div>
+    <!-- Indicador del carrusel de insignias (solo móvil) -->
+    <div class="insignias-swipe" id="insigniasSwipe" aria-hidden="true">
+      <div class="insignias-bar"><span id="insigniasBarFill"></span></div>
+      <span class="insignias-count" id="insigniasCount"></span>
+    </div>
   </div>
 </section>
 
@@ -5637,6 +5684,33 @@ for (let i = 1; i <= totalInsignias; i++) {
   });
   grid.appendChild(item);
 }
+
+// Indicador del carrusel de insignias en móvil: barra de avance + "1–6 de 29".
+(function () {
+  const fill = document.getElementById('insigniasBarFill');
+  const count = document.getElementById('insigniasCount');
+  const total = insigniaData.length;
+  function actualizar() {
+    const max = grid.scrollWidth - grid.clientWidth;
+    if (max <= 0) return; // escritorio: sin desplazamiento
+    const items = grid.children;
+    const colW = items.length > 2 ? items[2].offsetLeft - items[0].offsetLeft : grid.clientWidth;
+    const cols = Math.ceil(total / 2);
+    const visibles = Math.max(1, Math.floor((grid.clientWidth + 1) / colW));
+    const primera = Math.min(cols - visibles, Math.round(grid.scrollLeft / colW));
+    const desde = primera * 2 + 1;
+    const alFinal = grid.scrollLeft >= max - 2;
+    const hasta = alFinal ? total : Math.min(total, (primera + visibles) * 2);
+    const ancho = grid.clientWidth / grid.scrollWidth * 100;
+    fill.style.width = ancho + '%';
+    fill.style.marginLeft = (grid.scrollLeft / max) * (100 - ancho) + '%';
+    count.textContent = `${desde}–${hasta} de ${total}`;
+  }
+  grid.addEventListener('scroll', actualizar, { passive: true });
+  window.addEventListener('resize', actualizar);
+  window.addEventListener('load', actualizar);
+  actualizar();
+})();
 
 // ── LIGHTBOX ──
 let lightboxTrigger = null;
