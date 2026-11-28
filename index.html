@@ -491,12 +491,15 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   transition: transform 0.25s var(--ease-out), color 0.25s;
 }
 .hero-org img { height: 64px; width: auto; display: block; }
+/* Kenpo Kids es casi cuadrado: se agranda sin mover la línea de los textos. */
+.hero-org-kids img { height: 84px; margin-top: -20px; }
 .hero-org:hover, .hero-org:focus-visible { transform: translateY(-3px); color: var(--accent); }
 .hero-org:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 @media (max-width: 640px) {
   .hero-orgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; width: 100%; }
   .hero-org { width: 100%; }
   .hero-org img { height: 42px; max-width: 100%; object-fit: contain; }
+  .hero-org-kids img { height: 54px; margin-top: -12px; }
   .hero-org { font-size: 0.6rem; letter-spacing: 0.02em; line-height: 1.15; text-align: center; }
 }
 .btn-primary {
@@ -4190,7 +4193,7 @@ footer {
           <li><button type="button" class="hero-org" onclick="abrirOrganizacion('pka-worldwide')"><img src="img/organizaciones/pka-worldwide.webp" alt="Logo PKA Worldwide" width="434" height="264" loading="eager"><span>PKA Worldwide</span></button></li>
           <li><button type="button" class="hero-org" onclick="abrirOrganizacion('superfoot-system')"><img src="img/organizaciones/superfoot-system.webp" alt="Logo Superfoot System" width="292" height="288" loading="eager"><span>Superfoot System</span></button></li>
           <li><button type="button" class="hero-org" onclick="abrirOrganizacion('stomp-the-bullying')"><img src="img/organizaciones/stomp-the-bullying.webp" alt="Logo Stomp the Bullying" width="412" height="276" loading="eager"><span>Stomp the bullying</span></button></li>
-          <li><button type="button" class="hero-org" onclick="abrirOrganizacion('kenpo-kids')"><img src="img/organizaciones/kenpo-kids.webp" alt="Logo Kenpo Kids – 10 años de historia" width="558" height="600" loading="eager"><span>Kenpo Kids</span></button></li>
+          <li><button type="button" class="hero-org hero-org-kids" onclick="abrirOrganizacion('kenpo-kids')"><img src="img/organizaciones/kenpo-kids.webp" alt="Logo Kenpo Kids – 10 años de historia" width="558" height="600" loading="eager"><span>Kenpo Kids</span></button></li>
         </ul>
       </div>
       <div class="hero-side-right">
