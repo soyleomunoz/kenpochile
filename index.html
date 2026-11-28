@@ -476,6 +476,29 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   animation: fade-up 0.8s var(--ease-out) 1s both;
 }
 .hero-trust .icon { color: var(--accent); }
+.hero-orgs {
+  list-style: none; margin: 1.6rem 0 0; padding: 0;
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: 1.4rem; flex-wrap: wrap;
+  animation: fade-up 0.8s var(--ease-out) 1.1s both;
+}
+.hero-org {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+  color: var(--text-muted);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+  transition: transform 0.25s var(--ease-out), color 0.25s;
+}
+.hero-org img { height: 64px; width: auto; display: block; }
+.hero-org:hover, .hero-org:focus-visible { transform: translateY(-3px); color: var(--accent); }
+.hero-org:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 640px) {
+  .hero-orgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; width: 100%; }
+  .hero-org { width: 100%; }
+  .hero-org img { height: 42px; max-width: 100%; object-fit: contain; }
+  .hero-org { font-size: 0.6rem; letter-spacing: 0.02em; line-height: 1.15; text-align: center; }
+}
 .btn-primary {
   background: linear-gradient(135deg, var(--primary), #F2711F);
   color: var(--text-main);
@@ -4163,6 +4186,12 @@ footer {
         <p class="hero-trust">
           <svg class="icon"><use href="#icon-check"/></svg> Clase de prueba gratuita, sin compromiso
         </p>
+        <ul class="hero-orgs" aria-label="Organizaciones afiliadas">
+          <li><button type="button" class="hero-org" onclick="abrirOrganizacion('pka-worldwide')"><img src="img/organizaciones/pka-worldwide.webp" alt="Logo PKA Worldwide" width="434" height="264" loading="eager"><span>PKA Worldwide</span></button></li>
+          <li><button type="button" class="hero-org" onclick="abrirOrganizacion('superfoot-system')"><img src="img/organizaciones/superfoot-system.webp" alt="Logo Superfoot System" width="292" height="288" loading="eager"><span>Superfoot System</span></button></li>
+          <li><button type="button" class="hero-org" onclick="abrirOrganizacion('stomp-the-bullying')"><img src="img/organizaciones/stomp-the-bullying.webp" alt="Logo Stomp the Bullying" width="412" height="276" loading="eager"><span>Stomp the bullying</span></button></li>
+          <li><button type="button" class="hero-org" onclick="abrirOrganizacion('kenpo-kids')"><img src="img/organizaciones/kenpo-kids.webp" alt="Logo Kenpo Kids – 10 años de historia" width="558" height="600" loading="eager"><span>Kenpo Kids</span></button></li>
+        </ul>
       </div>
       <div class="hero-side-right">
         <div class="hero-vidal-rotator" id="heroVidalRotator" role="img" aria-label="Maestro Roberto Vidal C. practicando Kenpo Karate">
@@ -6206,6 +6235,15 @@ function switchTab(btn, id) {
   document.getElementById(id).classList.add('active');
   // El filtro por escuela (a la derecha de las pestañas) solo aplica a Noticias.
   actualizarVisibilidadFiltroEscuela();
+}
+// Logos de organizaciones del hero: llevan al blog, pestaña Organizaciones, y abren
+// la entrada correspondiente si ya existe en BLOG_POSTS (Kenpo Kids aún no tiene).
+function abrirOrganizacion(id) {
+  switchTabById('tab-organizaciones');
+  const sec = document.getElementById('blogs');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const existe = typeof BLOG_POSTS !== 'undefined' && BLOG_POSTS.some(p => p.id === id);
+  if (existe) setTimeout(() => openBlogModal(id), 600);
 }
 function switchTabById(id) {
   const btn = document.querySelector(`.blog-tab[data-tab="${id}"]`);
