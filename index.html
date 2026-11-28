@@ -490,13 +490,14 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
   transition: transform 0.25s var(--ease-out), color 0.25s;
 }
-.hero-org img { height: 64px; width: auto; display: block; }
+.hero-org img { height: 80px; width: auto; display: block; }
 .hero-org:hover, .hero-org:focus-visible { transform: translateY(-3px); color: var(--accent); }
 .hero-org:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 @media (max-width: 640px) {
-  .hero-orgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; width: 100%; }
-  .hero-org { width: 100%; }
-  .hero-org img { height: 42px; max-width: 100%; object-fit: contain; }
+  .hero-orgs { display: flex; flex-wrap: nowrap; gap: 0.75rem; }
+  .hero-org img { height: 50px; }
+  /* El texto no ensancha la columna: se ajusta al ancho del logo y salta de línea si hace falta. */
+  .hero-org span { width: 0; min-width: 100%; }
   .hero-org { font-size: 0.6rem; letter-spacing: 0.02em; line-height: 1.15; text-align: center; }
 }
 .btn-primary {
