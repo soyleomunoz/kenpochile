@@ -1161,6 +1161,8 @@ button.escuela-icon:hover {
   padding: 0.4rem 0.65rem; line-height: 1.2;
 }
 .escuela-card-actions .btn-escuela { flex: 1 1 0; width: auto; min-width: 0; }
+.btn-escuela-vacio, .escuela-link-vacio { visibility: hidden; pointer-events: none; }
+.escuela-link-vacio { grid-column: 1; }
 .btn-escuela {
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: rgba(228,87,46,0.15);
@@ -8850,7 +8852,8 @@ function renderEscuelasGridAndPager() {
         `<button type="button" class="escuela-icon escuela-icon-inst" data-instructor="${inst.nombre}" title="Conocer a ${inst.nombre}" aria-label="Conocer a ${inst.nombre}"><img src="${foto}" alt="${inst.nombre}"${instructorFotoEncuadre(inst.nombre)} loading="lazy" decoding="async" onerror="this.closest('button').remove()"></button>`
       ).join('');
       const verBlogBtn = nActividades ? `<button type="button" class="escuela-web-badge escuela-blog-pill" onclick="verActividadesEscuela('${e.id}')" title="Ver las actividades de esta escuela en el blog"><svg class="icon"><use href="#icon-newspaper"/></svg> Blog</button>` : '';
-      const inscribirmeBtn = e.sinInscripcion ? '' : `<a href="#contacto" class="btn-escuela" data-escuela="${escuelaLabel(e)}">Inscribirme</a>`;
+      // Sin inscripción: un botón invisible reserva el mismo espacio para que Blog y Sitio web queden a la misma altura en todas las tarjetas.
+      const inscribirmeBtn = e.sinInscripcion ? `<span class="btn-escuela btn-escuela-vacio" aria-hidden="true">Inscribirme</span>` : `<a href="#contacto" class="btn-escuela" data-escuela="${escuelaLabel(e)}">Inscribirme</a>`;
       const acciones = inscribirmeBtn;
       const sitioWebBtn = e.sitioWeb ? `<a class="escuela-web-badge" href="${e.sitioWeb}" target="_blank" rel="noopener" title="Visitar el sitio web de ${e.nombre}"><svg class="icon"><use href="#icon-globe"/></svg> Sitio web ↗</a>` : '';
       return `
@@ -8864,7 +8867,7 @@ function renderEscuelasGridAndPager() {
           <div class="escuela-nombre"><span class="escuela-nombre-inner">${e.nombre}</span></div>
           <div class="escuela-ciudad"><svg class="icon"><use href="#icon-map-pin"/></svg> <span class="escuela-line"><span class="escuela-line-inner">${escuelaUbicacion(e)}</span></span></div>
           <div class="escuela-director"><div class="escuela-line"><span class="escuela-line-inner">Director${partesDirector.length > 1 ? 'es' : ''}: ${directores}${instructorApoyo ? ` <span class="escuela-sep">·</span> Instructor: ${instructorApoyo}` : ''}</span></div></div>
-          ${verBlogBtn || sitioWebBtn ? `<div class="escuela-card-links">${verBlogBtn}${sitioWebBtn}</div>` : ''}
+          <div class="escuela-card-links">${verBlogBtn || sitioWebBtn ? verBlogBtn + sitioWebBtn : `<span class="escuela-web-badge escuela-link-vacio" aria-hidden="true">Blog</span>`}</div>
           <div class="escuela-card-actions">${acciones}</div>
         </div>
       </div>`;
