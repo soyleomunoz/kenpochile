@@ -320,7 +320,10 @@ async function emitir(def, origenImg) {
   fs.mkdirSync(dir, { recursive: true });
   const html = def.post ? paginaBlog(def.post, def.todos, og) : pagina({ ...def, hash: `${def.tipo}=${def.id}`, imagen: og });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
-  entradas.push({ loc: `${SITE}/${def.tipo}/${def.id}/`, lastmod: def.lastmod });
+  // Solo las páginas con contenido propio van al sitemap. Las de escuelas, maestros,
+  // seminarios y cinturones solo sirven para compartir: redirigen a la ficha dentro de la
+  // landing (/#tipo=id), y Google las marca como "Página con redirección" si se envían.
+  if (def.post) entradas.push({ loc: `${SITE}/${def.tipo}/${def.id}/`, lastmod: def.lastmod });
   total++;
 }
 
@@ -382,7 +385,7 @@ for (const g of unicos(leerDatos('PROGRAMA_TECNICO'), 'cinturon')) {
   }, g.img);
 }
 
-// Sitemap: la landing + todas las páginas generadas.
+// Sitemap: la landing + las páginas con contenido propio (artículos del blog).
 const urls = [{ loc: `${SITE}/` }, ...entradas.sort((a, b) => a.loc.localeCompare(b.loc))];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
