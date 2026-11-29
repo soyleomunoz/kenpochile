@@ -1141,8 +1141,7 @@ button.escuela-icon:hover {
 .escuela-web-badge + .escuela-ficha-link { margin-top: 0; padding-top: 0.75rem; }
 .escuela-ficha-link:hover { color: var(--accent); }
 .escuela-ficha-link:hover::after { transform: translateX(3px); }
-/* Pie de la tarjeta: "Blog" e "Inscribirme" (si la escuela los tiene) se reparten el ancho
-   y el botón Compartir queda siempre al extremo derecho. */
+/* Pie de la tarjeta: "Inscribirme" ocupa el ancho disponible. */
 .escuela-card-actions {
   display: flex; align-items: center;
   gap: 0.6rem;
@@ -1162,8 +1161,6 @@ button.escuela-icon:hover {
   padding: 0.4rem 0.65rem; line-height: 1.2;
 }
 .escuela-card-actions .btn-escuela { flex: 1 1 0; width: auto; min-width: 0; }
-.modal-share-btn.escuela-card-share { position: relative; top: auto; right: auto; flex: 0 0 2.2rem; margin-left: auto; }
-.modal-share-btn.escuela-card-share.is-copied::after { top: auto; bottom: calc(100% + 0.4rem); }
 .btn-escuela {
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: rgba(228,87,46,0.15);
@@ -1916,12 +1913,8 @@ button.escuela-icon:hover {
    global), ajustado al radio de la tarjeta; el hover con mouse no muestra anillo. */
 .belt-card:focus-visible { border-radius: 8px; }
 .belt-card { position: relative; }
-.belt-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; margin-top: auto; }
+.belt-card-foot { display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; margin-top: auto; }
 .belt-card-foot .belt-card-count { margin-top: 0; white-space: nowrap; padding: 0.22rem 0.7rem; }
-/* Mismo botón Compartir que las tarjetas del blog, en la fila inferior: etiqueta a la
-   izquierda y Compartir a la derecha. */
-.modal-share-btn.belt-card-share { position: relative; top: auto; right: auto; flex: 0 0 2.2rem; margin-left: auto; z-index: 3; }
-.modal-share-btn.belt-card-share.is-copied::after { top: auto; bottom: calc(100% + 0.4rem); }
 .belt-card-img { width: 4.5rem; height: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5)); }
 .belt-card-name { font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
 .belt-card-grade { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-style: italic; color: var(--accent); }
@@ -2106,17 +2099,7 @@ button.escuela-icon:hover {
   transition: background 0.3s, border-color 0.3s;
 }
 .modal-share-btn[hidden] { display: none; }
-/* En la tarjeta del blog el botón va en la esquina inferior derecha de la tarjeta. */
 .blog-card { position: relative; }
-.modal-share-btn.blog-card-share { top: auto; bottom: 1.1rem; right: 1.1rem; z-index: 3; }
-.modal-share-btn.blog-card-share.is-copied::after { top: auto; bottom: calc(100% + 0.4rem); }
-.modal-share-btn.maestro-card-share { top: auto; bottom: 1rem; right: 1rem; z-index: 4; }
-.modal-share-btn.maestro-card-share.is-copied::after { top: auto; bottom: calc(100% + 0.4rem); }
-.modal-share-btn.seminario-card-share { top: auto; bottom: 1.1rem; right: 1.1rem; z-index: 3; }
-.modal-share-btn.seminario-card-share.is-copied::after { top: auto; bottom: calc(100% + 0.4rem); }
-/* El título usa todo el ancho (con el margen normal a los lados); solo las dos líneas de abajo
-   dejan libre el botón Compartir de la esquina inferior derecha. */
-.seminario-card .seminario-maestros, .seminario-card .seminario-lugar { margin-right: 2.8rem; }
 .modal-share-btn:hover, .modal-share-btn:focus-visible { background: var(--primary); border-color: var(--primary); }
 .modal-share-btn .icon { width: 1.05rem; height: 1.05rem; }
 .modal-share-btn.is-copied { background: var(--primary); border-color: var(--primary); }
@@ -4451,7 +4434,6 @@ footer {
           <div class="maestro-name">SGM Ed Parker</div>
           <div class="maestro-grade">Senior Grandmaster. Founder of American Kenpo Karate (Q.E.P.D)</div>
         </div>
-        <button type="button" class="modal-share-btn maestro-card-share" onclick="event.stopPropagation(); compartirEnlace('maestro', 'parker', this)" aria-label="Compartir la biografía" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
       </div>
       <div class="maestro-card reveal reveal-delay-1" onclick="openMaestroBio('pick')">
         <div class="maestro-img">
@@ -4465,7 +4447,6 @@ footer {
           <div class="maestro-name">Michael Robert Pick</div>
           <div class="maestro-grade">10th Degree Black Belt. Senior Teaching Black Belt. Grandmaster</div>
         </div>
-        <button type="button" class="modal-share-btn maestro-card-share" onclick="event.stopPropagation(); compartirEnlace('maestro', 'pick', this)" aria-label="Compartir la biografía" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
       </div>
       <div class="maestro-card reveal reveal-delay-2" onclick="openMaestroBio('petit')">
         <div class="maestro-img">
@@ -4479,7 +4460,6 @@ footer {
           <div class="maestro-name">Arturo Petit</div>
           <div class="maestro-grade">8th Degree Black Belt · Fundador del Kenpo en Chile (Q.E.P.D)</div>
         </div>
-        <button type="button" class="modal-share-btn maestro-card-share" onclick="event.stopPropagation(); compartirEnlace('maestro', 'petit', this)" aria-label="Compartir la biografía" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
       </div>
       <div class="maestro-card reveal reveal-delay-3" onclick="openMaestroBio('schulte')">
         <div class="maestro-img">
@@ -4493,7 +4473,6 @@ footer {
           <div class="maestro-name">Rainer Schulte</div>
           <div class="maestro-grade">10th Degree Black Belt. Vicepresident CKF. Grandmaster</div>
         </div>
-        <button type="button" class="modal-share-btn maestro-card-share" onclick="event.stopPropagation(); compartirEnlace('maestro', 'schulte', this)" aria-label="Compartir la biografía" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
       </div>
       <div class="maestro-card reveal" onclick="openMaestroBio('kelley')">
         <div class="maestro-img">
@@ -4507,7 +4486,6 @@ footer {
           <div class="maestro-name">Sean P. Kelley</div>
           <div class="maestro-grade">10th Degree Black Belt. President CKF. Grandmaster</div>
         </div>
-        <button type="button" class="modal-share-btn maestro-card-share" onclick="event.stopPropagation(); compartirEnlace('maestro', 'kelley', this)" aria-label="Compartir la biografía" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
       </div>
       <div class="maestro-card reveal reveal-delay-1" onclick="openMaestroBio('vidal')">
         <div class="maestro-img">
@@ -4521,7 +4499,6 @@ footer {
           <div class="maestro-name">Roberto Vidal C.</div>
           <div class="maestro-grade">8th Degree Black Belt · Associate Master of the Arts</div>
         </div>
-        <button type="button" class="modal-share-btn maestro-card-share" onclick="event.stopPropagation(); compartirEnlace('maestro', 'vidal', this)" aria-label="Compartir la biografía" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
       </div>
       <div class="maestro-card reveal reveal-delay-2" onclick="openMaestroBio('trejo')">
         <div class="maestro-img">
@@ -4535,7 +4512,6 @@ footer {
           <div class="maestro-name">Frank Trejo</div>
           <div class="maestro-grade">10th Degree Black Belt · Grandmaster (Q.E.P.D)</div>
         </div>
-        <button type="button" class="modal-share-btn maestro-card-share" onclick="event.stopPropagation(); compartirEnlace('maestro', 'trejo', this)" aria-label="Compartir la biografía" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
       </div>
       <div class="maestro-card reveal reveal-delay-3" onclick="openMaestroBio('wallace')">
         <div class="maestro-img">
@@ -4549,7 +4525,6 @@ footer {
           <div class="maestro-name">Bill «Superfoot» Wallace</div>
           <div class="maestro-grade">PKA Champion. Grandmaster</div>
         </div>
-        <button type="button" class="modal-share-btn maestro-card-share" onclick="event.stopPropagation(); compartirEnlace('maestro', 'wallace', this)" aria-label="Compartir la biografía" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
       </div>
       </div>
       <button type="button" class="maestros-carousel-arrow maestros-carousel-next" aria-label="Maestro siguiente">
@@ -7410,7 +7385,6 @@ function blogCardHTML(post, i) {
         <div class="blog-excerpt">${post.excerpt}</div>
         <a class="blog-link" href="blog/${post.id}/" onclick="event.stopPropagation(); if (event.ctrlKey || event.metaKey || event.shiftKey) return; event.preventDefault(); openBlogModal('${post.id}')">Leer Más →</a>
       </div>
-      <button type="button" class="modal-share-btn blog-card-share" onclick="event.stopPropagation(); compartirEnlace('blog', '${post.id}', this)" aria-label="Compartir: ${post.titulo}" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
     </div>`;
 }
 
@@ -8877,8 +8851,7 @@ function renderEscuelasGridAndPager() {
       ).join('');
       const verBlogBtn = nActividades ? `<button type="button" class="escuela-web-badge escuela-blog-pill" onclick="verActividadesEscuela('${e.id}')" title="Ver las actividades de esta escuela en el blog"><svg class="icon"><use href="#icon-newspaper"/></svg> Blog</button>` : '';
       const inscribirmeBtn = e.sinInscripcion ? '' : `<a href="#contacto" class="btn-escuela" data-escuela="${escuelaLabel(e)}">Inscribirme</a>`;
-      const compartirBtn = `<button type="button" class="modal-share-btn escuela-card-share" onclick="event.stopPropagation(); compartirEnlace('escuela', '${e.id}', this)" aria-label="Compartir ${e.nombre}" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>`;
-      const acciones = inscribirmeBtn + compartirBtn;
+      const acciones = inscribirmeBtn;
       const sitioWebBtn = e.sitioWeb ? `<a class="escuela-web-badge" href="${e.sitioWeb}" target="_blank" rel="noopener" title="Visitar el sitio web de ${e.nombre}"><svg class="icon"><use href="#icon-globe"/></svg> Sitio web ↗</a>` : '';
       return `
       <div class="escuela-card" tabindex="0" style="animation-delay:${i * 50}ms" data-ficha="${e.id}">
@@ -9516,7 +9489,6 @@ function seminarioCardHTML(s) {
         <div class="seminario-maestros"><svg class="icon"><use href="#icon-award"/></svg> <span class="escuela-line"><span class="escuela-line-inner">${s.maestros}</span></span></div>
         <div class="seminario-lugar"><svg class="icon"><use href="#icon-map-pin"/></svg> <span class="escuela-line"><span class="escuela-line-inner">${s.lugar}</span></span></div>
       </div>
-      <button type="button" class="modal-share-btn seminario-card-share" onclick="event.stopPropagation(); compartirEnlace('seminario', '${s.n}', this)" aria-label="Compartir: ${s.titulo}" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button>
     </div>`;
 }
 
@@ -11504,7 +11476,7 @@ function renderProgramaCard(grado) {
     <img class="belt-card-img" src="${grado.img}" alt="${grado.nombre}" loading="lazy" decoding="async">
     <div class="belt-card-name">${grado.nombre}</div>
     <div class="belt-card-grade">${grado.grado}</div>
-    <div class="belt-card-foot"><div class="belt-card-count">${grado.badge}</div><button type="button" class="modal-share-btn belt-card-share" onclick="event.stopPropagation(); compartirEnlace('cinturon', '${grado.id}', this)" aria-label="Compartir: ${grado.nombre}" title="Compartir"><svg class="icon"><use href="#icon-share"/></svg></button></div>
+    <div class="belt-card-foot"><div class="belt-card-count">${grado.badge}</div></div>
   </div>`;
 }
 function renderBeltGrids() {
