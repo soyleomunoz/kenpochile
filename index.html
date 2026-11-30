@@ -6303,15 +6303,17 @@ function switchTab(btn, id) {
 // la entrada correspondiente si ya existe en BLOG_POSTS (Kenpo Kids aún no tiene).
 function abrirOrganizacion(id) {
   switchTabById('tab-organizaciones');
-  const sec = document.getElementById('blogs');
-  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const existe = typeof BLOG_POSTS !== 'undefined' && BLOG_POSTS.some(p => p.id === id);
-  if (existe) setTimeout(() => {
+  // Si la entrada existe, el modal se abre de inmediato y, detrás, la página se desplaza
+  // hasta la sección del blog; si no existe (Kenpo Kids aún), solo se desplaza.
+  if (existe) {
     openBlogModal(id);
     // Al cerrar, el foco vuelve a la pestaña Organizaciones (dentro del blog) y no al logo
     // del hero, que haría subir la página hasta la sección principal.
     blogModalTrigger = document.querySelector('.blog-tab[data-tab="tab-organizaciones"]');
-  }, 600);
+  }
+  const sec = document.getElementById('blogs');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function switchTabById(id) {
   const btn = document.querySelector(`.blog-tab[data-tab="${id}"]`);
