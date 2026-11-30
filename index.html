@@ -4719,7 +4719,8 @@ footer {
     <div id="blogsContent">
     <div class="blogs-tabs-row">
       <div class="blogs-tabs">
-        <button class="blog-tab active" data-tab="tab-noticias" onclick="switchTab(this,'tab-noticias')">Noticias</button>
+        <button class="blog-tab active" data-tab="tab-recientes" onclick="switchTab(this,'tab-recientes')">Recientes</button>
+        <button class="blog-tab" data-tab="tab-noticias" onclick="switchTab(this,'tab-noticias')">Noticias</button>
         <button class="blog-tab" data-tab="tab-historia" onclick="switchTab(this,'tab-historia')">Historia</button>
         <button class="blog-tab" data-tab="tab-bienestar" onclick="switchTab(this,'tab-bienestar')">Bienestar</button>
         <button class="blog-tab" data-tab="tab-organizaciones" onclick="switchTab(this,'tab-organizaciones')">Organizaciones</button>
@@ -4743,7 +4744,12 @@ footer {
       </div>
     </div>
     <!-- Las tarjetas se generan desde BLOG_POSTS (contenido real de kenpochile.cl/blog) -->
-    <div class="blog-panel active" id="tab-noticias">
+    <!-- "Recientes": todas las entradas de cualquier categoría, de la más nueva a la más antigua -->
+    <div class="blog-panel active" id="tab-recientes">
+      <div class="blog-grid" data-cat="Recientes"></div>
+      <div class="escuelas-pager blog-pager" data-cat="Recientes"></div>
+    </div>
+    <div class="blog-panel" id="tab-noticias">
       <div class="blog-grid" data-cat="Noticias"></div>
       <div class="escuelas-pager blog-pager" data-cat="Noticias"></div>
     </div>
@@ -7412,7 +7418,8 @@ function actividadesDeEscuela(id) {
 // a la vez (campo opcional "cats"; si no está, se usa la categoría única "cat").
 let blogEscuelaFiltro = 'Todas';
 function getBlogPosts(cat) {
-  let posts = BLOG_POSTS.filter(p => (p.cats || [p.cat]).includes(cat));
+  // "Recientes" no es una categoría: reúne todas las entradas del blog.
+  let posts = cat === 'Recientes' ? BLOG_POSTS.slice() : BLOG_POSTS.filter(p => (p.cats || [p.cat]).includes(cat));
   if (cat === 'Noticias' && blogEscuelaFiltro !== 'Todas') {
     posts = posts.filter(p => (p.escuelas || []).includes(blogEscuelaFiltro));
   }
@@ -7541,8 +7548,8 @@ function verActividadesEscuela(id) {
 // un paginador (mismo estilo que Escuelas/Instructores) bajo su grilla. Cada categoría
 // recuerda su propia página.
 const BLOG_PAGE_SIZE = 3;
-const blogPage = { Noticias: 1, Historia: 1, Bienestar: 1, Organizaciones: 1 };
-const BLOG_TAB_BY_CAT = { Noticias: 'tab-noticias', Historia: 'tab-historia', Bienestar: 'tab-bienestar', Organizaciones: 'tab-organizaciones' };
+const blogPage = { Recientes: 1, Noticias: 1, Historia: 1, Bienestar: 1, Organizaciones: 1 };
+const BLOG_TAB_BY_CAT = { Recientes: 'tab-recientes', Noticias: 'tab-noticias', Historia: 'tab-historia', Bienestar: 'tab-bienestar', Organizaciones: 'tab-organizaciones' };
 function renderBlogCategory(cat) {
   const gridEl = document.querySelector(`#blogs .blog-grid[data-cat="${cat}"]`);
   const pagerEl = document.querySelector(`#blogs .blog-pager[data-cat="${cat}"]`);
@@ -7845,14 +7852,14 @@ document.getElementById('blogModal').addEventListener('click', function(e) {
         rows[rows.length - 1]?.[0]?.focus();
       } else if (e.key === 'ArrowDown') {
         // ↓ desde el paginador: el cursor vuelve al inicio de la sección, la etiqueta
-        // de la categoría activa ("Noticias" por defecto), como al entrar por primera vez.
+        // de la categoría activa ("Recientes" por defecto), como al entrar por primera vez.
         (rowEl.querySelector('button.active') || rowEl.querySelector('button'))?.focus();
       }
       return;
     }
 
     // ── Cursor aún fuera de la sección (nada enfocado en etiquetas/tarjetas/paginador):
-    // cualquier flecha entra marcando la etiqueta de categoría activa ("Noticias" por defecto). ──
+    // cualquier flecha entra marcando la etiqueta de categoría activa ("Recientes" por defecto). ──
     const focusedTab = e.target.closest?.('.blogs-tabs button');
     if (!focusedTab) {
       e.preventDefault();
