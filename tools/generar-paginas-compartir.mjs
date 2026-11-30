@@ -392,6 +392,43 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   urls.map(u => `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}\n  </url>\n`).join('') +
   `</urlset>\n`);
 
+// Redirecciones de las URLs del sitio antiguo (WordPress) a su equivalente actual.
+// Google las tenía indexadas y otros sitios las enlazan; sin esto darían 404.
+// GitHub Pages no permite redirecciones del servidor: se usa una página con
+// meta refresh inmediato (Google lo trata como redirección permanente) + canonical.
+// Mapa en tools/redirecciones.json: "ruta-antigua" -> "/destino/" o "/#seccion".
+const REDIR_JSON = path.join(ROOT, 'tools', 'redirecciones.json');
+const REDIR_LISTA = path.join(ROOT, 'tools', '.redirecciones-generadas.json');
+if (fs.existsSync(REDIR_LISTA)) {
+  // Borra las carpetas generadas en la ejecución anterior (por si se quitó alguna del mapa).
+  for (const r of JSON.parse(fs.readFileSync(REDIR_LISTA, 'utf8'))) {
+    const f = path.join(ROOT, r, 'index.html');
+    if (fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('data-redireccion-antigua')) fs.rmSync(f);
+  }
+}
+const redirecciones = fs.existsSync(REDIR_JSON) ? JSON.parse(fs.readFileSync(REDIR_JSON, 'utf8')) : {};
+for (const [antigua, destino] of Object.entries(redirecciones)) {
+  if (/^(blog|escuela|maestro|cinturon|seminario|og)\/[^/]+$/.test(antigua)) throw new Error(`Redirección pisa una página generada: ${antigua}`);
+  const absoluto = destino.startsWith('/#') ? `${SITE}/${destino.slice(1)}` : `${SITE}${destino}`;
+  const canonical = destino.startsWith('/#') ? `${SITE}/` : absoluto;
+  const dir = path.join(ROOT, antigua);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html>
+<html lang="es" data-redireccion-antigua>
+<head>
+<meta charset="UTF-8">
+<title>Esta página se trasladó · KenpoChile.cl</title>
+<meta http-equiv="refresh" content="0; url=${destino}">
+<link rel="canonical" href="${canonical}">
+<script>location.replace(${JSON.stringify(destino)});</script>
+</head>
+<body><p>Esta página se trasladó a <a href="${destino}">${absoluto}</a>.</p></body>
+</html>
+`);
+}
+fs.writeFileSync(REDIR_LISTA, JSON.stringify(Object.keys(redirecciones), null, 1) + '\n');
+if (Object.keys(redirecciones).length) console.log(`✔ ${Object.keys(redirecciones).length} redirecciones de URLs antiguas.`);
+
 console.log(`✔ ${total} páginas para compartir generadas (blog, escuelas, maestros, cinturones y seminarios).`);
 
 // Imagen para compartir de la portada del sitio (og-image.jpg).
