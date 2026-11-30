@@ -7417,9 +7417,24 @@ function actividadesDeEscuela(id) {
 // además el filtro por escuela activo. Una entrada puede pertenecer a varias categorías
 // a la vez (campo opcional "cats"; si no está, se usa la categoría única "cat").
 let blogEscuelaFiltro = 'Todas';
+// "Recientes": la entrada más nueva de cada categoría primero (la más nueva de todas va al
+// inicio), luego la segunda de cada una, y así sucesivamente; así ninguna categoría domina
+// la lista y cada nueva publicación aparece arriba.
+function blogRecientes() {
+  const porFecha = (a, b) => (b.fecha || '').localeCompare(a.fecha || '');
+  const grupos = {};
+  BLOG_POSTS.slice().sort(porFecha).forEach(p => (grupos[p.cat] = grupos[p.cat] || []).push(p));
+  const listas = Object.values(grupos).sort((a, b) => porFecha(a[0], b[0]));
+  const out = [];
+  for (let i = 0; listas.some(l => i < l.length); i++) {
+    listas.forEach(l => { if (i < l.length) out.push(l[i]); });
+  }
+  return out;
+}
 function getBlogPosts(cat) {
   // "Recientes" no es una categoría: reúne todas las entradas del blog.
-  let posts = cat === 'Recientes' ? BLOG_POSTS.slice() : BLOG_POSTS.filter(p => (p.cats || [p.cat]).includes(cat));
+  if (cat === 'Recientes') return blogRecientes();
+  let posts = BLOG_POSTS.filter(p => (p.cats || [p.cat]).includes(cat));
   if (cat === 'Noticias' && blogEscuelaFiltro !== 'Todas') {
     posts = posts.filter(p => (p.escuelas || []).includes(blogEscuelaFiltro));
   }
