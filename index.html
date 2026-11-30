@@ -6306,7 +6306,12 @@ function abrirOrganizacion(id) {
   const sec = document.getElementById('blogs');
   if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const existe = typeof BLOG_POSTS !== 'undefined' && BLOG_POSTS.some(p => p.id === id);
-  if (existe) setTimeout(() => openBlogModal(id), 600);
+  if (existe) setTimeout(() => {
+    openBlogModal(id);
+    // Al cerrar, el foco vuelve a la pestaña Organizaciones (dentro del blog) y no al logo
+    // del hero, que haría subir la página hasta la sección principal.
+    blogModalTrigger = document.querySelector('.blog-tab[data-tab="tab-organizaciones"]');
+  }, 600);
 }
 function switchTabById(id) {
   const btn = document.querySelector(`.blog-tab[data-tab="${id}"]`);
@@ -7718,7 +7723,7 @@ function closeBlogModal() {
   if (!modal.classList.contains('open')) return;
   modal.classList.remove('is-open');
   setTimeout(() => modal.classList.remove('open'), 220);
-  if (blogModalTrigger) { blogModalTrigger.focus(); blogModalTrigger = null; }
+  if (blogModalTrigger) { blogModalTrigger.focus({ preventScroll: true }); blogModalTrigger = null; }
   if (/^#blog=/.test(location.hash)) history.replaceState(null, '', '#blogs');
 }
 document.getElementById('blogModal').addEventListener('click', function(e) {
