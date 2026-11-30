@@ -3807,15 +3807,26 @@ footer {
   margin-bottom: 1.2rem;
 }
 .empresas-logos {
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem;
+  /* Máximo 6 por fila (--cols). Cada tarjeta crece para repartirse todo el ancho, de modo
+     que con menos de 6 empresas (o con una fila final incompleta) la fila siempre queda llena. */
+  --cols: 6; --gap: 1rem;
+  display: flex; flex-wrap: wrap; gap: var(--gap);
 }
 .empresa-card {
+  flex: 1 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
   display: flex; flex-direction: column;
   background: rgba(36,26,20,0.8);
   border: 1px solid rgba(228,87,46,0.15);
   border-radius: 6px;
   overflow: hidden;
   transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+/* Con 7 u 8 empresas se pasa a 4 por fila (4+3, 4+4) y con 9 o más vuelve a 6 por fila
+   (6+3, 6+4…), para que la última fila nunca quede con una sola tarjeta enorme. */
+@media (min-width: 901px) {
+  .empresas-logos:has(.empresa-card:nth-child(7)) { --cols: 4; }
+  .empresas-logos:has(.empresa-card:nth-child(9)) { --cols: 6; }
 }
 .empresa-card:hover {
   border-color: rgba(245,166,35,0.35);
@@ -4072,10 +4083,10 @@ footer {
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .hero-deco { display: none; }
   .form-row { grid-template-columns: 1fr; }
-  .empresas-logos { grid-template-columns: repeat(3, 1fr); }
+  .empresas-logos { --cols: 3; }
 }
 @media (max-width: 520px) {
-  .empresas-logos { grid-template-columns: repeat(2, 1fr); }
+  .empresas-logos { --cols: 2; }
 }
 @media (max-width: 600px) {
   section { padding: 4rem 1.2rem; }
