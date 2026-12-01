@@ -163,7 +163,7 @@ function pagina({ tipo, id, hash, titulo, descripcion, imagen, alt, cuerpoTitulo
   h1{color:#F5A623;font-size:1.5rem;line-height:1.3}
   a{display:inline-block;margin-top:12px;padding:12px 22px;background:#F5A623;color:#14100D;border-radius:8px;text-decoration:none;font-weight:bold}
 </style>
-</head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
 <body>
 <main>
   <img src="${imagen}" alt="${esc(alt)}" width="${W}" height="${H}">
@@ -275,7 +275,7 @@ article h4{font-family:'Cinzel',serif;color:var(--ac);font-size:1.3rem;margin:30
 .more h2{font-family:'Cinzel',serif;color:var(--ac);font-size:1.15rem;margin-top:30px}.more li{margin-bottom:6px}
 footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.95rem;padding:24px 20px 40px}footer .in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
-</head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
 <body>
 <header><div class="hd">
   <a class="logo" href="/" aria-label="KenpoChile.cl, ir al inicio"><b>KC</b><i>Kenpo<span>Chile</span>.cl</i></a>
@@ -421,7 +421,7 @@ for (const [antigua, destino] of Object.entries(redirecciones)) {
 <meta http-equiv="refresh" content="0; url=${destino}">
 <link rel="canonical" href="${canonical}">
 <script>location.replace(${JSON.stringify(destino)});</script>
-</head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
 <body><p>Esta página se trasladó a <a href="${destino}">${absoluto}</a>.</p></body>
 </html>
 `);
