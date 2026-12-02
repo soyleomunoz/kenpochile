@@ -1762,6 +1762,10 @@ button.escuela-icon:hover {
   font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600;
   color: var(--text, #F5EDE3); line-height: 1.35;
 }
+.instructor-modal-honor-texto {
+  margin: 0.9rem 0 0; font-size: 0.98rem; font-weight: 500; font-style: italic;
+  color: var(--text-muted); line-height: 1.5;
+}
 .instructor-modal-avatar .instructor-director-tag { top: 0.8rem; left: 0.8rem; }
 .instructor-modal-avatar .instructor-directivo-tag { bottom: 0.8rem; left: 0.8rem; }
 .instructor-modal-avatar .vela-honoraria { bottom: 0.8rem; right: 0.8rem; width: 2.1rem; }
@@ -9780,7 +9784,7 @@ const INSTRUCTOR_GRUPOS = [
   { grado: 'Nuevos', titulo: 'Nuevos Members',
     miembros: ['Marta Burgos'] },
   { grado: 'In Memoriam', titulo: 'Membresías honorarias (Q.E.P.D)',
-    miembros: ['Juan Carlos Lastra Dinamarca', 'Daniel Alejandro Flores Salinas', 'Rodrigo Pizarro', 'William Stephan'] },
+    miembros: ['Juan Carlos Lastra Dinamarca', 'Daniel Alejandro Flores Salinas', 'Rodrigo Pizarro', 'William Stephan', 'Alejandro Almendares Calderón'] },
 ];
 const INSTRUCTORES = INSTRUCTOR_GRUPOS.flatMap(g => g.miembros.map(nombre => ({ nombre, grado: g.grado })));
 // Apellido de cada instructor para ordenar las tarjetas. Por defecto es la segunda
@@ -9945,10 +9949,20 @@ function beltBadgeHTML(inst, size) {
 // las membresías honorarias (Q.E.P.D.) en la esquina inferior derecha de su foto.
 function esInstructorHonorario(inst) { return inst.grado === 'In Memoriam'; }
 // Datos que acompañan el nombre de algunas membresías honorarias (una línea cada uno).
+// "tarjeta": líneas bajo el nombre en la tarjeta; "modal": líneas bajo el nombre en el modal
+// (por defecto las mismas); "texto": párrafo opcional al final del modal.
 const INSTRUCTOR_HONORARIO_INFO = {
-  'William Stephan': ['Cinturón Negro 7mo Dan', 'Kenpo Karate', 'Escuelas Madrid/Portugal'],
+  'William Stephan': { tarjeta: ['Cinturón Negro 7mo Dan', 'Kenpo Karate', 'Escuelas Madrid/Portugal'] },
+  'Alejandro Almendares Calderón': {
+    tarjeta: ['Alcalde de Cerrillos'],
+    modal: ['Alcalde de Cerrillos · 16 años', 'Concejal durante 4 años'],
+    texto: 'Dedicó gran parte de su vida al servicio público y al desarrollo de la comuna de Cerrillos, que tanto amó. Su legado permanece en sus numerosas obras y, por sobre todo, en las familias que ayudó y en el cariño de tantos vecinos y vecinas. Su gestión y su compromiso con la comunidad seguirán siendo un ejemplo.',
+  },
 };
-function honorarioInfo(nombre) { return INSTRUCTOR_HONORARIO_INFO[nombre] || null; }
+function honorarioInfo(nombre) {
+  const i = INSTRUCTOR_HONORARIO_INFO[nombre];
+  return i ? { tarjeta: i.tarjeta, modal: i.modal || i.tarjeta, texto: i.texto || '' } : null;
+}
 function velaHonorariaSVG() {
   return `<svg viewBox="0 0 36 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vela encendida, membresía honoraria">
     <circle class="vela-halo" cx="18" cy="17" r="11" fill="#FFD75E" opacity="0.35"/>
@@ -10009,6 +10023,7 @@ const INSTRUCTOR_FOTOS = {
   'Daniel Alejandro Flores Salinas': 'Daniel Alejandro Flores Salinas.webp',
   'Rodrigo Pizarro': 'Rodrigo Pizarro.webp',
   'William Stephan': 'William-Stephan.webp',
+  'Alejandro Almendares Calderón': 'Alejandro-Almendares.webp',
   'Matías Valenzuela': 'img/equipo-directivo/Matias-Valenzuela.webp',
   'Matías Raúl Pinto': 'img/equipo-directivo/Matias-Raul-Pinto.webp',
 };
@@ -10201,7 +10216,7 @@ function instructorCardHTML(inst, idx) {
     infoLineHTML = `<div class="instructor-school">${directivoInfo.cargo}</div>`;
   }
   const honorInfo = honorarioInfo(inst.nombre);
-  if (honorInfo) infoLineHTML = honorInfo.map(t => `<div class="instructor-school instructor-honor-line">${t}</div>`).join('');
+  if (honorInfo) infoLineHTML = honorInfo.tarjeta.map(t => `<div class="instructor-school instructor-honor-line">${t}</div>`).join('');
   return `
     <div class="instructor-card" data-idx="${idx}" role="button" tabindex="0" aria-label="Ver foto de ${inst.nombre}${etiquetas ? ', ' + etiquetas : ''}">
       ${escuela ? `<span class="instructor-director-tag"><svg class="icon"><use href="#icon-award"/></svg>Director</span>` : ''}
@@ -10793,7 +10808,7 @@ function updateInstructorModalContent() {
   const honorInfo = honorarioInfo(inst.nombre);
   const honorEl = document.getElementById('instModalHonor');
   honorEl.hidden = !honorInfo;
-  honorEl.innerHTML = honorInfo ? honorInfo.map(t => `<div>${t}</div>`).join('') : '';
+  honorEl.innerHTML = honorInfo ? honorInfo.modal.map(t => `<div>${t}</div>`).join('') + (honorInfo.texto ? `<p class="instructor-modal-honor-texto">${honorInfo.texto}</p>` : '') : '';
   const total = instructorModalItems.length;
   document.getElementById('instModalCounter').textContent = total > 1 ? `${instructorModalIndex + 1} / ${total}` : '';
 
