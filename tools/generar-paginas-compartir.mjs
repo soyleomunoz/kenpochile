@@ -305,7 +305,7 @@ ${COMPARTIR}
 }
 
 // ── Generación ─────────────────────────────────────────────────────────────────────────
-const LIMPIAR = ['blog', 'escuela', 'maestro', 'cinturon', 'seminario', 'og'];
+const LIMPIAR = ['blog', 'escuela', 'maestro', 'miembro', 'cinturon', 'seminario', 'og'];
 for (const d of LIMPIAR) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
 
 const entradas = []; // para el sitemap
@@ -367,6 +367,32 @@ for (const m of unicos(leerDatos('MAESTROS_BIO'), 'maestro')) {
   }, m.portada);
 }
 
+// Members (instructores, alumnos avanzados y membresías honorarias). La landing los abre con
+// #miembro=<slug>; el slug sale del nombre (sin tildes, minúsculas, guiones), igual que en index.html.
+const slugMiembro = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const objetoLiteral = nombre => vm.runInNewContext(`(${extraerLiteral(nombre)})`, {}, { timeout: 3000 });
+{
+  const grupos = leerDatos('INSTRUCTOR_GRUPOS');
+  const fotos = objetoLiteral('INSTRUCTOR_FOTOS');
+  const info = objetoLiteral('INSTRUCTOR_HONORARIO_INFO');
+  const miembros = grupos.flatMap(g => g.miembros.map(nombre => ({ nombre, g })));
+  unicos(miembros.map(m => ({ id: slugMiembro(m.nombre) })), 'miembro');
+  for (const { nombre, g } of miembros) {
+    const foto = fotos[nombre];
+    if (!foto) continue; // sin foto no hay vista previa útil
+    const honor = info[nombre];
+    const memoria = g.grado === 'In Memoriam';
+    const desc = memoria
+      ? [`En memoria de ${nombre}, Membresía honoraria de KenpoChile.`, ...(honor ? (honor.modal || honor.tarjeta) : [])].join(' · ')
+      : `${nombre}: ${g.titulo}. Members de KenpoChile.`;
+    await emitir({
+      tipo: 'miembro', id: slugMiembro(nombre), titulo: memoria ? `In Memoriam · ${nombre}` : nombre,
+      descripcion: recortar(desc, 200), alt: nombre,
+      cuerpoTitulo: nombre, cuerpoTexto: recortar(desc, 400), boton: memoria ? 'Ver la membresía honoraria' : 'Ver su ficha',
+    }, foto.includes('/') ? foto : `img/members/${foto}`);
+  }
+}
+
 // Seminarios internacionales (el id es el número del seminario)
 for (const x of unicos(leerDatos('SEMINARIOS').map(x => ({ ...x, id: String(x.n) })), 'seminario')) {
   const desc = [x.fecha ? `${x.fecha}.` : '', x.lugar ? `${x.lugar}.` : '', x.maestros ? `Con ${x.maestros}.` : '', recortar(textoPlano(x.desc || x.descHtml), 120)].filter(Boolean).join(' ');
@@ -408,7 +434,7 @@ if (fs.existsSync(REDIR_LISTA)) {
 }
 const redirecciones = fs.existsSync(REDIR_JSON) ? JSON.parse(fs.readFileSync(REDIR_JSON, 'utf8')) : {};
 for (const [antigua, destino] of Object.entries(redirecciones)) {
-  if (/^(blog|escuela|maestro|cinturon|seminario|og)\/[^/]+$/.test(antigua)) throw new Error(`Redirección pisa una página generada: ${antigua}`);
+  if (/^(blog|escuela|maestro|miembro|cinturon|seminario|og)\/[^/]+$/.test(antigua)) throw new Error(`Redirección pisa una página generada: ${antigua}`);
   const absoluto = destino.startsWith('/#') ? `${SITE}/${destino.slice(1)}` : `${SITE}${destino}`;
   const canonical = destino.startsWith('/#') ? `${SITE}/` : absoluto;
   const dir = path.join(ROOT, antigua);

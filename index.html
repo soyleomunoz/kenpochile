@@ -9862,8 +9862,12 @@ function aplicarHashMiembro() {
   if (!m) return;
   const inst = INSTRUCTORES.find(i => instructorSlug(i.nombre) === m[1]);
   if (!inst) return;
-  document.getElementById('instructores').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Abre el modal y deja la sección de fondo. El salto es instantáneo (un scroll suave se corta
+  // si el layout cambia mientras carga la página) y se repite al terminar de cargar las imágenes.
+  const ir = () => document.getElementById('instructores').scrollIntoView({ behavior: 'instant', block: 'start' });
   openInstructorModal(0, [inst]);
+  ir();
+  if (document.readyState !== 'complete') window.addEventListener('load', ir, { once: true });
 }
 window.addEventListener('hashchange', aplicarHashMiembro);
 document.addEventListener('DOMContentLoaded', aplicarHashMiembro);
