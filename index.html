@@ -9851,6 +9851,22 @@ function openInstructorPorNombre(nombre) {
   const inst = INSTRUCTORES.find(i => i.nombre === nombre);
   if (inst) openInstructorModal(0, [inst]);
 }
+// Deep-link compartible: #miembro=<nombre-en-minúsculas-con-guiones> (ej.
+// https://kenpochile.cl/#miembro=william-stephan) abre directamente el modal de ese
+// miembro. Sirve para cualquier miembro, actual o futuro, sin pasos adicionales.
+function instructorSlug(nombre) {
+  return nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function aplicarHashMiembro() {
+  const m = location.hash.match(/^#miembro=([a-z0-9-]+)$/);
+  if (!m) return;
+  const inst = INSTRUCTORES.find(i => instructorSlug(i.nombre) === m[1]);
+  if (!inst) return;
+  document.getElementById('instructores').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  openInstructorModal(0, [inst]);
+}
+window.addEventListener('hashchange', aplicarHashMiembro);
+document.addEventListener('DOMContentLoaded', aplicarHashMiembro);
 // Etiquetas especiales de Instructores (no son un grado): se combinan con la lista de
 // grados en las tabs, pero se filtran por pertenencia en vez de por i.grado.
 // Cargo y reseña textual de https://kenpochile.cl/equipo-directivo/ (solo se listan quienes
@@ -10860,7 +10876,8 @@ function closeInstructorModal() {
   modal.classList.remove('is-open');
   setTimeout(() => modal.classList.remove('open', 'is-gallery'), 220);
   instructorModalIndex = -1;
-  if (instructorModalTrigger) { instructorModalTrigger.focus(); instructorModalTrigger = null; }
+  if (instructorModalTrigger) { instructorModalTrigger.focus({ preventScroll: true }); instructorModalTrigger = null; }
+  if (/^#miembro=/.test(location.hash)) history.replaceState(null, '', '#instructores');
 }
 function navInstructorModal(delta) {
   if (instructorModalIndex === -1) return;
