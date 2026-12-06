@@ -1,0 +1,230 @@
+{
+ "descripcion": "Respaldo de la lista de Members vigente hasta 2026, antes de reemplazarla por la nómina 2027 (6-dic-2026). \"retirados\" son quienes no figuraban en la nómina 2027; para reincorporar a alguien que pague, agregar su nombre al grupo de su grado en INSTRUCTOR_GRUPOS (index.html). Las fotos siguen en img/members/ y INSTRUCTOR_FOTOS conserva su entrada.",
+ "fecha": "2026-12-06",
+ "retirados": [
+  {
+   "nombre": "Felipe Orellana",
+   "grado": "3° Degree",
+   "foto": "Felipe-Orellana.webp"
+  },
+  {
+   "nombre": "Fabián Terán",
+   "grado": "3° Degree",
+   "foto": "Fabian-Teran.webp"
+  },
+  {
+   "nombre": "Aaron Torres",
+   "grado": "2° Degree",
+   "foto": "Aaron-Torres.webp"
+  },
+  {
+   "nombre": "Felipe Urra",
+   "grado": "1° Degree",
+   "foto": "Felipe-Urra.webp"
+  },
+  {
+   "nombre": "Karina Gatica",
+   "grado": "Negro (Prob.)",
+   "foto": "Karina-Gatica.webp"
+  },
+  {
+   "nombre": "Rafael Henríquez",
+   "grado": "Café 2do",
+   "foto": "Rafael-Henriquez.webp"
+  },
+  {
+   "nombre": "Paulina Luengo",
+   "grado": "Café 3ro",
+   "foto": "Paulina-Luengo.webp"
+  },
+  {
+   "nombre": "Solange Rodríguez",
+   "grado": "Verde",
+   "foto": "Solange-Rodriguez.webp"
+  }
+ ],
+ "lista_completa_2026": [
+  {
+   "grado": "8° Degree",
+   "titulo": "8th Degree Black Belt «Associate Master of the Arts»",
+   "miembros": [
+    "Roberto Vidal C."
+   ]
+  },
+  {
+   "grado": "6° Degree",
+   "titulo": "6th Degree Black Belt «Professor of the Arts»",
+   "miembros": [
+    "María Elena Araya"
+   ]
+  },
+  {
+   "grado": "4° Degree",
+   "titulo": "4th Degree Black Belt «Senior Instructor»",
+   "miembros": [
+    "Edgardo Véliz",
+    "Ramón Morales"
+   ]
+  },
+  {
+   "grado": "3° Degree",
+   "titulo": "3rd Degree Black Belt «Head Instructor»",
+   "miembros": [
+    "Gladys Vergara",
+    "Felipe Orellana",
+    "Sergio Rodríguez",
+    "Alfredo Ruiz",
+    "Fabián Terán"
+   ]
+  },
+  {
+   "grado": "2° Degree",
+   "titulo": "2nd Degree Black Belt «Associate Instructor»",
+   "miembros": [
+    "Leonardo Muñoz",
+    "Aaron Torres",
+    "Oscar Olivares"
+   ]
+  },
+  {
+   "grado": "1° Degree",
+   "titulo": "1st Degree Black Belt «Junior Instructor»",
+   "miembros": [
+    "Miguel Ángel Manríquez",
+    "Rodrigo Zumaeta",
+    "Francisco Pérez",
+    "Marcelo Pérez",
+    "Moisés Catalán",
+    "Sebastián Opazo",
+    "Jin Reyes",
+    "Felipe Urra",
+    "Juan Carlos Castro",
+    "Carlos Lagos",
+    "Matías Valenzuela"
+   ]
+  },
+  {
+   "grado": "Negro (Prob.)",
+   "titulo": "Black Belt «Probationary Black Belt»",
+   "miembros": [
+    "Christian Vidal",
+    "Daniel Cornejo",
+    "Karina Gatica",
+    "Roberto Lorca",
+    "Gisela Torres",
+    "Andrew Villarroel Torres",
+    "Diego Estay",
+    "Matías Raúl Pinto"
+   ]
+  },
+  {
+   "grado": "Café 1ro",
+   "titulo": "1st Degree Brown Belt",
+   "miembros": [
+    "Jorge Huichalaf",
+    "Pedro Molina"
+   ]
+  },
+  {
+   "grado": "Café 2do",
+   "titulo": "2nd Degree Brown Belt",
+   "miembros": [
+    "Rafael Henríquez",
+    "Juan González",
+    "Alonso Olivares"
+   ]
+  },
+  {
+   "grado": "Café 3ro",
+   "titulo": "3rd Brown Belt",
+   "miembros": [
+    "Nelson Carrión López",
+    "Paulina Luengo",
+    "José Luis Moncada"
+   ]
+  },
+  {
+   "grado": "Verde",
+   "titulo": "Green Belt",
+   "miembros": [
+    "Maurizio Estay",
+    "Solange Rodríguez"
+   ]
+  },
+  {
+   "grado": "Púrpura",
+   "titulo": "Purple Belt",
+   "miembros": [
+    "Pablo Gajardo"
+   ]
+  },
+  {
+   "grado": "Nuevos",
+   "titulo": "Nuevos Members",
+   "miembros": [
+    "Marta Burgos"
+   ]
+  },
+  {
+   "grado": "In Memoriam",
+   "titulo": "Membresías honorarias (Q.E.P.D)",
+   "miembros": [
+    "Juan Carlos Lastra Dinamarca",
+    "Daniel Alejandro Flores Salinas",
+    "Rodrigo Pizarro",
+    "William Stephan",
+    "Alejandro Almendares Calderón"
+   ]
+  }
+ ],
+ "fotos": {
+  "Roberto Vidal C.": "img/equipo-directivo/Maestro-Vidal.webp",
+  "María Elena Araya": "Maria-Elena-Araya.webp",
+  "Edgardo Véliz": "Edgardo-Veliz.webp",
+  "Ramón Morales": "Ramon-Morales.webp",
+  "Gladys Vergara": "Gladys-Vergara.webp",
+  "Felipe Orellana": "Felipe-Orellana.webp",
+  "Sergio Rodríguez": "Sergio-Rodriguez.webp",
+  "Alfredo Ruiz": "Alfredo-Ruiz.webp",
+  "Fabián Terán": "Fabian-Teran.webp",
+  "Leonardo Muñoz": "Leonardo-Munoz.webp",
+  "Aaron Torres": "Aaron-Torres.webp",
+  "Oscar Olivares": "Oscar-Olivares.webp",
+  "Miguel Ángel Manríquez": "Miguel-Angel-Manriquez.webp",
+  "Rodrigo Zumaeta": "Rodrigo-Zumaeta.webp",
+  "Francisco Pérez": "Francisco-Perez.webp",
+  "Marcelo Pérez": "Marcelo-Perez.webp",
+  "Moisés Catalán": "Moises-Catalan.webp",
+  "Sebastián Opazo": "Sebastian-Opazo.webp",
+  "Jin Reyes": "Jin-Reyes.webp",
+  "Felipe Urra": "Felipe-Urra.webp",
+  "Juan Carlos Castro": "Juan-Carlos-Castro.webp",
+  "Carlos Lagos": "Carlos-Lagos.webp",
+  "Christian Vidal": "Christian-Vidal.webp",
+  "Daniel Cornejo": "Daniel-Cornejo.webp",
+  "Karina Gatica": "Karina-Gatica.webp",
+  "Roberto Lorca": "Roberto-Lorca.webp",
+  "Gisela Torres": "Gisela-Torres.webp",
+  "Andrew Villarroel Torres": "Andrew-Villarroel-Torres.webp",
+  "Diego Estay": "Diego-Estay.webp",
+  "Jorge Huichalaf": "Jorge-Huichalaf.webp",
+  "Pedro Molina": "Pedro-Molina.webp",
+  "Rafael Henríquez": "Rafael-Henriquez.webp",
+  "Juan González": "Juan-Gonzalez-scaled.webp",
+  "Alonso Olivares": "Alonso-Olivares.webp",
+  "Nelson Carrión López": "Nelson-Carrion-Lopez.webp",
+  "Paulina Luengo": "Paulina-Luengo.webp",
+  "José Luis Moncada": "Jose-Moncada.webp",
+  "Maurizio Estay": "Maurizio-Estay.webp",
+  "Solange Rodríguez": "Solange-Rodriguez.webp",
+  "Pablo Gajardo": "Pablo-Gajardo-scaled.webp",
+  "Marta Burgos": "Marta-Burgos.webp",
+  "Juan Carlos Lastra Dinamarca": "Juan Carlos Lastra.webp",
+  "Daniel Alejandro Flores Salinas": "Daniel Alejandro Flores Salinas.webp",
+  "Rodrigo Pizarro": "Rodrigo Pizarro.webp",
+  "William Stephan": "William-Stephan.webp",
+  "Alejandro Almendares Calderón": "Alejandro-Almendares.webp",
+  "Matías Valenzuela": "img/equipo-directivo/Matias-Valenzuela.webp",
+  "Matías Raúl Pinto": "img/equipo-directivo/Matias-Raul-Pinto.webp"
+ }
+}
