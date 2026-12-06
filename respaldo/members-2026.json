@@ -1,5 +1,5 @@
 {
- "descripcion": "Respaldo de la lista de Members vigente hasta 2026, antes de reemplazarla por la nómina 2027 (6-dic-2026). \"retirados\" son quienes no figuraban en la nómina 2027; para reincorporar a alguien que pague, agregar su nombre al grupo de su grado en INSTRUCTOR_GRUPOS (index.html). Las fotos siguen en img/members/ y INSTRUCTOR_FOTOS conserva su entrada.",
+ "descripcion": "Respaldo de la lista de Members vigente hasta 2026, antes de la nómina 2027 (6-dic-2026). \"retirados\" son quienes no figuraban en la nómina 2027: siguen en INSTRUCTOR_GRUPOS (index.html) y solo se ocultan de la lista de Members mediante INSTRUCTORES_FUERA_NOMINA. Para reincorporar a alguien que pague, quitar su nombre de esa lista. Las fotos siguen en img/members/.",
  "fecha": "2026-12-06",
  "retirados": [
   {

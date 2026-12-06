@@ -375,7 +375,8 @@ const objetoLiteral = nombre => vm.runInNewContext(`(${extraerLiteral(nombre)})`
   const grupos = leerDatos('INSTRUCTOR_GRUPOS');
   const fotos = objetoLiteral('INSTRUCTOR_FOTOS');
   const info = objetoLiteral('INSTRUCTOR_HONORARIO_INFO');
-  const miembros = grupos.flatMap(g => g.miembros.map(nombre => ({ nombre, g })));
+  const fuera = leerDatos('INSTRUCTORES_FUERA_NOMINA'); // no vigentes: sin página propia
+  const miembros = grupos.flatMap(g => g.miembros.map(nombre => ({ nombre, g }))).filter(m => !fuera.includes(m.nombre));
   unicos(miembros.map(m => ({ id: slugMiembro(m.nombre) })), 'miembro');
   for (const { nombre, g } of miembros) {
     const foto = fotos[nombre];
