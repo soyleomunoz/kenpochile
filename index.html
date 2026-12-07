@@ -9791,8 +9791,12 @@ const INSTRUCTORES = INSTRUCTOR_GRUPOS.flatMap(g => g.miembros.map(nombre => ({ 
 // lista de Members (grilla, etiquetas, contadores ni buscador). Siguen existiendo en INSTRUCTORES
 // para que escuelas, blog y demás secciones sigan funcionando igual. Para reincorporar a alguien
 // que pague su cuota, basta quitar su nombre de esta lista. Respaldo: respaldo/members-2026.json.
-const INSTRUCTORES_FUERA_NOMINA = ['Felipe Orellana', 'Fabián Terán', 'Aaron Torres', 'Felipe Urra', 'Karina Gatica', 'Rafael Henríquez', 'Paulina Luengo', 'Solange Rodríguez'];
+const INSTRUCTORES_FUERA_NOMINA = ['Felipe Orellana', 'Fabián Terán', 'Aaron Torres', 'Felipe Urra', 'Karina Gatica', 'Rafael Henríquez', 'Paulina Luengo', 'Solange Rodríguez', 'Alfredo Ruiz', 'Matías Valenzuela', 'Matías Raúl Pinto'];
 const INSTRUCTORES_VIGENTES = INSTRUCTORES.filter(i => !INSTRUCTORES_FUERA_NOMINA.includes(i.nombre));
+// Quien no renovó solo se muestra en las etiquetas "Equipo Directivo" y "Directores" (si
+// corresponde): no aparece en "Todos", en las etiquetas de grado ni en sus contadores.
+// El buscador encuentra a quienes se ven en alguna etiqueta.
+const instructoresBuscables = () => INSTRUCTORES.filter(i => !INSTRUCTORES_FUERA_NOMINA.includes(i.nombre) || esEquipoDirectivo(i.nombre) || esDirector(i.nombre));
 // Apellido de cada instructor para ordenar las tarjetas. Por defecto es la segunda
 // palabra del nombre; se listan las excepciones (nombres compuestos).
 const INSTRUCTOR_APELLIDO_EXCEPCIONES = {
@@ -10274,14 +10278,14 @@ let instructorSoloWeb = false;
 function instructorTieneWeb(i) { return !!escuelaWebURL(escuelaDeInstructor(i.nombre)); }
 function getFilteredInstructores() {
   const query = getInstructorQuery();
-  if (query) return INSTRUCTORES_VIGENTES.filter(i => normalizarTexto(i.nombre).includes(query));
+  if (query) return instructoresBuscables().filter(i => normalizarTexto(i.nombre).includes(query));
   const base = getInstructoresPorGrado();
   return instructorSoloWeb ? base.filter(instructorTieneWeb) : base;
 }
 function getInstructoresPorGrado() {
   if (instructorGrado === 'Todos') return INSTRUCTORES_ORDENADOS;
-  if (instructorGrado === INSTRUCTOR_TAG_DIRECTIVO) return INSTRUCTORES_VIGENTES.filter(i => esEquipoDirectivo(i.nombre));
-  if (instructorGrado === INSTRUCTOR_TAG_DIRECTORES) return ordenarPorApellido(INSTRUCTORES_VIGENTES.filter(i => esDirector(i.nombre)));
+  if (instructorGrado === INSTRUCTOR_TAG_DIRECTIVO) return INSTRUCTORES.filter(i => esEquipoDirectivo(i.nombre));
+  if (instructorGrado === INSTRUCTOR_TAG_DIRECTORES) return ordenarPorApellido(INSTRUCTORES.filter(i => esDirector(i.nombre)));
   return ordenarPorApellido(INSTRUCTORES_VIGENTES.filter(i => i.grado === instructorGrado && !INSTRUCTOR_SIN_TAB_GRADO.has(i.nombre)));
 }
 
@@ -10290,7 +10294,7 @@ function renderInstructorGradoSubtitle() {
   const query = getInstructorQuery();
   let texto = '';
   if (query) {
-    const seleccionado = INSTRUCTORES_VIGENTES.find(i => normalizarTexto(i.nombre) === query);
+    const seleccionado = instructoresBuscables().find(i => normalizarTexto(i.nombre) === query);
     const grupo = seleccionado ? INSTRUCTOR_GRUPOS.find(g => g.grado === seleccionado.grado) : null;
     texto = grupo ? grupo.titulo : '';
   } else if (instructorGrado === INSTRUCTOR_TAG_DIRECTIVO) {
@@ -10332,8 +10336,8 @@ function renderInstructorTabs() {
   renderInstructorGradoSubtitle();
   wrap.innerHTML = grados.map(g => {
     const count = g === 'Todos' ? INSTRUCTORES_ORDENADOS.length
-      : g === INSTRUCTOR_TAG_DIRECTIVO ? INSTRUCTORES_VIGENTES.filter(i => esEquipoDirectivo(i.nombre)).length
-      : g === INSTRUCTOR_TAG_DIRECTORES ? INSTRUCTORES_VIGENTES.filter(i => esDirector(i.nombre)).length
+      : g === INSTRUCTOR_TAG_DIRECTIVO ? INSTRUCTORES.filter(i => esEquipoDirectivo(i.nombre)).length
+      : g === INSTRUCTOR_TAG_DIRECTORES ? INSTRUCTORES.filter(i => esDirector(i.nombre)).length
       : INSTRUCTORES_VIGENTES.filter(i => i.grado === g && !INSTRUCTOR_SIN_TAB_GRADO.has(i.nombre)).length;
     const featured = (g === INSTRUCTOR_TAG_DIRECTIVO || g === INSTRUCTOR_TAG_DIRECTORES) ? ' instructor-tab--featured' : '';
     return `<button type="button" class="instructor-tab${featured}${g === instructorGrado ? ' active' : ''}" data-grado="${g}">${tabLabelHTML(g)}<span class="count">(${count})</span></button>`;
@@ -10460,7 +10464,7 @@ function renderInstructorSuggestions() {
   const box = document.getElementById('instructorSuggestions');
   const query = getInstructorQuery();
   if (!query) { hideInstructorSuggestions(); return; }
-  const matches = INSTRUCTORES_VIGENTES.filter(i => normalizarTexto(i.nombre).includes(query)).slice(0, 8);
+  const matches = instructoresBuscables().filter(i => normalizarTexto(i.nombre).includes(query)).slice(0, 8);
   if (matches.length === 0) { hideInstructorSuggestions(); return; }
   instructorSuggestionMatches = matches;
   instructorSuggestionIndex = -1;
@@ -10495,7 +10499,7 @@ instructorSearchInput.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeInstructorSearch(); return; }
   if (e.key.toLowerCase() === 'b' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const query = getInstructorQuery();
-    const yaSeleccionado = query && INSTRUCTORES_VIGENTES.some(i => normalizarTexto(i.nombre) === query);
+    const yaSeleccionado = query && instructoresBuscables().some(i => normalizarTexto(i.nombre) === query);
     if (yaSeleccionado) {
       e.preventDefault();
       instructorSearchInput.value = '';
