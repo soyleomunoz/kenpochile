@@ -3756,8 +3756,10 @@ footer {
 .footer-grid {
   max-width: 1200px; margin: 0 auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
-  gap: 1.5rem 2.5rem;
+  /* La última columna (Comunidad) mide lo que su texto más largo, así "Kenpo Karate Hall of Fame"
+     queda pegado al borde derecho de la sección; las otras tres se reparten el resto. */
+  grid-template-columns: 2fr 1fr 1fr max-content;
+  gap: 1.5rem 3rem;
   padding-bottom: 0.6rem;
   margin-bottom: 0;
 }
