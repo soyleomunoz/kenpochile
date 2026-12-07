@@ -306,7 +306,7 @@ footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.95rem;padding:2
   <p><a href="/#blogs">← Volver al blog</a></p>
 </main>
 ${COMPARTIR}
-<footer><div class="in"><span>© ${new Date().getFullYear()} KenpoChile.cl · International Vidal Kenpo Studio</span><span>Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro</a></span></div></footer>
+<footer><div class="in"><span>© ${new Date().getFullYear()} KenpoChile · International Vidal Kenpo Studio</span><span>Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro</a></span></div></footer>
 </body>
 </html>
 `;
