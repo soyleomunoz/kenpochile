@@ -285,7 +285,7 @@ footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.95rem;padding:2
 <script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
 <body>
 <header><div class="hd">
-  <a class="logo" href="/" aria-label="KenpoChile.cl, ir al inicio"><b>KC</b><i>Kenpo<span>Chile</span>.cl</i></a>
+  <a class="logo" href="/" aria-label="KenpoChile.cl, ir al inicio"><b>KC</b><i>Kenpo<span>Chile</span></i></a>
   <nav aria-label="Navegación principal"><a href="/#escuelas">Escuelas</a><a href="/#maestros">Maestros</a><a href="/#seminarios">Seminarios</a><a href="/#blogs">Blog</a><a href="/#contacto" class="cta">Inscríbete</a></nav>
 </div></header>
 <main>
