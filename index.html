@@ -3751,22 +3751,21 @@ body:has(#lightbox.open, .instructor-modal.open, .programa-modal.open, .seminari
 footer {
   background: #0D0A08;
   border-top: 1px solid var(--border);
-  padding: 4rem 2rem 2rem;
+  padding: 1.8rem 2rem 1rem;
 }
 .footer-grid {
   max-width: 1200px; margin: 0 auto;
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1.5fr;
-  gap: 3rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(228,87,46,0.1);
-  margin-bottom: 2rem;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0;
 }
 .footer-brand p {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1rem; line-height: 1.7;
   color: var(--text-muted);
-  margin: 1rem 0 1.5rem;
+  margin: 0.6rem 0 0.8rem;
 }
 .footer-social {
   display: flex; gap: 0.7rem;
@@ -3797,10 +3796,10 @@ footer {
   font-size: 0.85rem; font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--accent);
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.6rem;
 }
 .footer-links { list-style: none; }
-.footer-links li { margin-bottom: 0.6rem; }
+.footer-links li { margin-bottom: 0.3rem; }
 .footer-links a {
   color: var(--text-muted);
   text-decoration: none;
@@ -3816,12 +3815,12 @@ footer {
   letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--text-muted);
   opacity: 0.65;
-  margin: 1rem 0 0.4rem;
+  margin: 0.55rem 0 0.2rem;
 }
 .footer-links li:first-child .footer-links-category { margin-top: 0; }
 .footer-empresas {
-  max-width: 1200px; margin: 0 auto 2rem;
-  padding: 2rem 0;
+  max-width: 1200px; margin: 0 auto 0.8rem;
+  padding: 0.8rem 0;
   border-bottom: 1px solid rgba(228,87,46,0.1);
 }
 .footer-empresas h4 {
@@ -3829,12 +3828,12 @@ footer {
   font-size: 0.8rem; font-weight: 700;
   letter-spacing: 0.15em; text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.6rem;
 }
 .empresas-logos {
   /* Máximo 6 por fila (--cols). Cada tarjeta crece para repartirse todo el ancho, de modo
      que con menos de 6 empresas (o con una fila final incompleta) la fila siempre queda llena. */
-  --cols: 6; --gap: 1rem;
+  --cols: 6; --gap: 0.7rem;
   display: flex; flex-wrap: wrap; gap: var(--gap);
 }
 .empresa-card {
@@ -3859,7 +3858,7 @@ footer {
   box-shadow: 0 10px 30px rgba(0,0,0,0.35);
 }
 .empresa-card-preview {
-  position: relative; aspect-ratio: 4/3; overflow: hidden;
+  position: relative; aspect-ratio: 16/9; overflow: hidden;
   background: linear-gradient(135deg, #1C120B, #14100D);
 }
 .empresa-card-preview img {
@@ -3890,7 +3889,7 @@ footer {
   border: 1px solid rgba(245,166,35,0.5);
 }
 .empresa-card-btn-preview:hover { background: rgba(245,166,35,0.15); }
-.empresa-card-info { padding: 0.55rem 0.65rem; }
+.empresa-card-info { padding: 0.4rem 0.6rem; }
 .empresa-card-name {
   font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700;
   color: var(--text-main); margin-bottom: 0.2rem;
@@ -3959,7 +3958,7 @@ footer {
 .footer-bottom {
   max-width: 1200px; margin: 0 auto;
   display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 1rem;
+  flex-wrap: wrap; gap: 0.4rem 1rem;
 }
 .footer-copy {
   font-family: 'Rajdhani', sans-serif;
@@ -4112,11 +4111,12 @@ footer {
 }
 @media (max-width: 520px) {
   .empresas-logos { --cols: 2; }
+  .empresa-card-preview { aspect-ratio: 2 / 1; }
 }
 @media (max-width: 600px) {
   section { padding: 4rem 1.2rem; }
   .section-subtitle { white-space: normal; }
-  .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.1rem; }
   .footer-bottom { flex-direction: column; text-align: center; }
   /* Insignias en móvil: carrusel de 2 filas que se desliza horizontalmente, con imán
      (scroll-snap) por columna y la siguiente columna asomada para invitar a deslizar. */
