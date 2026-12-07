@@ -196,6 +196,12 @@ function contenidoEstatico(html) {
     .replace(/href="#([a-z0-9-]*)"/g, 'href="/#$1"')
     .replace(/(src)="(?!https?:|\/|data:)([^"]+)"/g, '$1="/$2"');
 }
+// Publicidad de GestixPro al final de cada entrada (mismo texto que el modal de index.html).
+const GESTIXPRO_WHATSAPP = '56975233425';
+function anuncioGestix(titulo) {
+  const msg = `Hola GestixPro, vengo desde KenpoChile.cl (nota «${titulo}»). Quiero cotizar una página web para mi negocio o escuela.`;
+  return `<aside class="gx-ad" aria-label="Publicidad de GestixPro"><p class="k">Publicidad · GestixPro</p><p class="t">Agencia digital para negocios y escuelas</p><ul><li>Páginas web</li><li>Marketing digital</li><li>Marca personal</li></ul><a class="b" href="https://wa.me/${GESTIXPRO_WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener sponsored">Cotiza tu sitio web</a></aside>`;
+}
 function paginaBlog(p, todos, imagen) {
   const url = `${SITE}/blog/${p.id}/`;
   const boton = COMPARTIR ? `<button type="button" class="gx-share-btn" data-gx-compartir data-url="${url}" data-titulo="${esc(p.titulo)}" aria-label="Compartir este artículo" title="Compartir">${ICONO_COMPARTIR}</button>` : '';
@@ -272,6 +278,7 @@ article h4{font-family:'Cinzel',serif;color:var(--ac);font-size:1.3rem;margin:30
 .galeria h2{font-family:'Cinzel',serif;color:var(--ac);font-size:1.3rem;margin:34px 0 12px}.galeria div{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.galeria img{aspect-ratio:1;object-fit:cover;border-radius:10px;width:100%}
 .box{margin:36px 0 10px;border-radius:20px;padding:26px 24px;background:linear-gradient(135deg,var(--pr),var(--ac));color:#14100D}.box h2{font-family:'Cinzel',serif;margin:0 0 6px;font-size:1.35rem}.box p{margin:0 0 14px;font-weight:600}
 .btn{display:inline-block;background:#14100D;color:var(--ac);font-weight:700;text-decoration:none;border-radius:999px;padding:11px 22px}
+.gx-ad{margin:36px 0 10px;padding:22px 22px 20px;border:1.5px solid var(--ac);border-radius:16px;background:linear-gradient(135deg,rgba(245,166,35,.12),rgba(20,16,13,.4))}.gx-ad .k{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:700;margin:0 0 4px}.gx-ad .t{font-family:'Cinzel',serif;font-size:1.35rem;line-height:1.25;color:#fff;font-weight:700;margin:0 0 12px}.gx-ad ul{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}.gx-ad li{padding:4px 12px;border:1px solid rgba(245,166,35,.5);border-radius:999px;font-size:.9rem;margin:0}.gx-ad a.b{display:inline-block;background:var(--ac);color:#14100D;font-weight:700;text-decoration:none;border-radius:999px;padding:11px 22px}
 .more h2{font-family:'Cinzel',serif;color:var(--ac);font-size:1.15rem;margin-top:30px}.more li{margin-bottom:6px}
 footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.95rem;padding:24px 20px 40px}footer .in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
@@ -293,6 +300,7 @@ footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.95rem;padding:2
     ${boton ? `<div class="share"><span>Comparte este artículo</span>${boton}</div>` : ''}
   </article>
   ${galeria ? `<section class="galeria" aria-label="Galería"><h2>Galería</h2><div>${galeria}</div></section>` : ''}
+  ${anuncioGestix(p.titulo)}
   <section class="box" aria-label="Encuentra tu escuela"><h2>¿Quieres entrenar Kenpo?</h2><p>Hay escuelas de la federación a lo largo de Chile. Encuentra la más cercana y agenda tu clase.</p><a class="btn" href="/#escuelas">Ver escuelas</a></section>
   ${relacionados.length ? `<section class="more" aria-label="Más artículos"><h2>Más de ${esc(cats[0])}</h2><ul>${relacionados.map(x => `<li><a href="/blog/${x.id}/">${esc(x.titulo)}</a></li>`).join('')}</ul></section>` : ''}
   <p><a href="/#blogs">← Volver al blog</a></p>

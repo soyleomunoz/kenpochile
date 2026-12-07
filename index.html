@@ -2327,6 +2327,20 @@ button.escuela-icon:hover {
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
+/* Publicidad de GestixPro al final de cada entrada del blog (modal). Se agrega por código en
+   openBlogModal, así que aparece en todas las entradas, existentes y futuras (incluidas las
+   que se generan automáticamente cada lunes). La página propia de cada entrada la genera
+   tools/generar-paginas-compartir.mjs con el mismo texto. */
+.gx-ad { margin: 2.2rem 0 0.6rem; padding: 1.4rem 1.4rem 1.3rem; border: 1.5px solid var(--accent); border-radius: 16px; background: linear-gradient(135deg, rgba(245,166,35,.12), rgba(20,16,13,.4)); }
+.gx-ad-kicker { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: .35rem; }
+.gx-ad-title { font-family: 'Cinzel', serif; font-size: 1.35rem; line-height: 1.25; color: #fff; font-weight: 700; margin: 0 0 .75rem; }
+#blogModalArticle .gx-ad p { margin: 0 0 .75rem; }
+#blogModalArticle .gx-ad p.gx-ad-kicker { margin-bottom: .35rem; }
+#blogModalArticle .gx-ad { font-family: 'Rajdhani', sans-serif; }
+#blogModalArticle .gx-ad ul.gx-ad-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1rem; padding: 0; list-style: none; }
+#blogModalArticle .gx-ad ul.gx-ad-tags li { padding: .3rem .7rem; border: 1px solid rgba(245,166,35,.5); border-radius: 999px; font-size: .85rem; margin: 0; color: #E8E0D8; }
+#blogModalArticle .gx-ad a.gx-ad-btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--accent); color: #14100D; padding: .65rem 1.3rem; border-radius: 999px; font-weight: 700; font-size: .9rem; text-decoration: none; }
+#blogModalArticle .gx-ad a.gx-ad-btn:hover { filter: brightness(1.08); }
 .blog-link {
   display: inline-flex; align-items: center; gap: 0.4rem;
   font-family: 'Rajdhani', sans-serif;
@@ -7730,6 +7744,19 @@ function renderBlogGaleria(post) {
     });
   });
 }
+// Publicidad de GestixPro al final de cada entrada. El botón abre WhatsApp con un mensaje ya
+// escrito que incluye el título de la entrada, para saber desde qué nota llegó el contacto.
+const GESTIXPRO_WHATSAPP = '56975233425';
+function gestixAnuncioHTML(titulo) {
+  const msg = `Hola GestixPro, vengo desde KenpoChile.cl (nota «${titulo}»). Quiero cotizar una página web para mi negocio o escuela.`;
+  const href = `https://wa.me/${GESTIXPRO_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  return `<aside class="gx-ad" aria-label="Publicidad de GestixPro">
+    <div class="gx-ad-kicker">Publicidad · GestixPro</div>
+    <p class="gx-ad-title">Agencia digital para negocios y escuelas</p>
+    <ul class="gx-ad-tags"><li>Páginas web</li><li>Marketing digital</li><li>Marca personal</li></ul>
+    <a class="gx-ad-btn" href="${href}" target="_blank" rel="noopener sponsored">Cotiza tu sitio web</a>
+  </aside>`;
+}
 function openBlogModal(id) {
   const post = BLOG_POSTS.find(p => p.id === id);
   if (!post) return;
@@ -7753,7 +7780,8 @@ function openBlogModal(id) {
         + `</div>`
       : '')
     + post.contenido
-    + ((post.galeria || []).length ? '<div id="blogModalGaleria"></div>' : '');
+    + ((post.galeria || []).length ? '<div id="blogModalGaleria"></div>' : '')
+    + gestixAnuncioHTML(post.titulo);
   article.querySelectorAll('.blog-afiches img').forEach((im, i) => {
     im.addEventListener('click', () => openImgViewer(afiches, i));
   });
