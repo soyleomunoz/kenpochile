@@ -7487,7 +7487,16 @@ const BLOG_POSTS = [
     img: 'img/blog/kenpo-kids/portada.webp',
     imgFull: 'img/blog/kenpo-kids/portada.webp',
     excerpt: 'La historia de Kenpo Kids, el taller de Kenpo Karate para párvulos que nació en 2017 en un jardín infantil de Fundación Integra en Maipú, de la mano del maestro Roberto Vidal y la instructora María Elena Araya.',
+    galeria: Array.from({ length: 19 }, (_, i) => `img/blog/kenpo-kids/foto-${String(i + 1).padStart(2, '0')}.jpg`),
     contenido: `
+      <div style="display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;margin:0 0 1.4rem;padding:1rem 1.2rem;border:1px solid rgba(232,93,4,.45);border-left:4px solid #e85d04;border-radius:12px;background:rgba(232,93,4,.07)">
+        <img src="/img/blog/kenpo-kids/maria-elena.jpg" alt="Profesora María Elena Araya" width="120" height="120" style="width:120px;height:120px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #e85d04">
+        <div style="flex:1;min-width:220px">
+          <p style="margin:0 0 .25rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8">Instructora fundadora de Kenpo Kids</p>
+          <p style="margin:0 0 .5rem"><strong style="font-size:1.15rem">Profesora María Elena Araya</strong><br>Directora de la escuela International Rising Dragons Kenpo Studio. Desde 2017 dedica su trabajo, su paciencia y su cariño a formar a los más pequeños de la federación: sin ella, Kenpo Kids no existiría.</p>
+          <p style="margin:0"><button type="button" class="blog-link" onclick="closeBlogModal(); openInstructorPorNombre('María Elena Araya')">Conocer a María Elena Araya →</button></p>
+        </div>
+      </div>
       <p><strong>Kenpo Kids</strong> es el programa de Kenpo Karate para los más pequeños de nuestra federación: niñas y niños de jardín infantil que, a través del juego y del arte marcial, aprenden disciplina, respeto, atención y vida activa. Nació en 2017 en el jardín infantil <strong>Bernardo O’Higgins de Maipú</strong>, de <strong>Fundación Integra</strong>, gracias al trabajo conjunto del maestro <strong>Roberto Vidal</strong> y de la instructora <strong>María Elena Araya</strong>, de la escuela International Rising Dragons Kenpo Studio. Esta es su historia, contada por quienes la hicieron posible.</p>
       <h4>Un comienzo inesperado</h4>
       <p>Todo partió con las tías del jardín. Primero tuvieron clases de actividad física, del estilo del aerobox, y a raíz de esa experiencia llegó el maestro Vidal a trabajar con el equipo educativo. Luego se sumaron los apoderados: el maestro realizó talleres para los papás y, poco a poco, se fue formando una verdadera familia en torno al Kenpo.</p>
