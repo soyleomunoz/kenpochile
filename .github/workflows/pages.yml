@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,7 +64,19 @@ jobs:
         with:
           path: .
 
+      # GitHub a veces no encuentra el artefacto recién subido ("No artifacts named
+      # github-pages were found") aunque sí existe; reintentar tras una pausa lo resuelve.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Esperar antes de reintentar el despliegue
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - id: deployment2
+        name: Reintentar despliegue
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # Avisa a Bing y demás buscadores IndexNow (Bing alimenta a ChatGPT y Copilot)
