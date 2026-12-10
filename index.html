@@ -2247,8 +2247,9 @@ button.escuela-icon:hover {
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
 }
-.blog-grid[data-cat="Organizaciones"] { grid-template-columns: repeat(2, 1fr); }
-.blog-grid[data-cat="Organizaciones"] .blog-img { aspect-ratio: 21/9; }
+.blog-grid[data-cat="Organizaciones"] { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+@media (max-width: 1100px) { .blog-grid[data-cat="Organizaciones"] { grid-template-columns: repeat(2, 1fr); } }
+.blog-grid[data-cat="Organizaciones"] .blog-img { aspect-ratio: 16/9; }
 @media (max-width: 640px) { .blog-grid[data-cat="Organizaciones"] .blog-img { aspect-ratio: 16/9; } .blog-grid[data-cat="Organizaciones"] { grid-template-columns: 1fr; } }
 .blog-card {
   background: var(--bg-card);
@@ -7696,7 +7697,7 @@ function verActividadesEscuela(id) {
 // un paginador (mismo estilo que Escuelas/Instructores) bajo su grilla. Cada categoría
 // recuerda su propia página.
 const BLOG_PAGE_SIZE = 3;
-// Organizaciones muestra sus entradas juntas (2 × 2) en una sola página.
+// Organizaciones muestra sus 4 entradas juntas, en una sola fila.
 const blogPageSize = cat => cat === 'Organizaciones' ? 4 : BLOG_PAGE_SIZE;
 const blogPage = { Recientes: 1, Noticias: 1, Historia: 1, Bienestar: 1, Organizaciones: 1 };
 const BLOG_TAB_BY_CAT = { Recientes: 'tab-recientes', Noticias: 'tab-noticias', Historia: 'tab-historia', Bienestar: 'tab-bienestar', Organizaciones: 'tab-organizaciones' };
