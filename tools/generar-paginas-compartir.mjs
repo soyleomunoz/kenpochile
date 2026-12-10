@@ -190,6 +190,7 @@ function contenidoEstatico(html) {
     .replace(/<button[^>]*onclick="[^"]*openEscuelaFicha\('([a-z0-9-]+)'\)[^"]*"[^>]*>([\s\S]*?)<\/button>/g, '<a href="/escuela/$1/">$2</a>')
     .replace(/<button[^>]*onclick="[^"]*openMaestroBio\('([a-z0-9-]+)'\)[^"]*"[^>]*>([\s\S]*?)<\/button>/g, '<a href="/maestro/$1/">$2</a>')
     .replace(/<button[^>]*onclick="[^"]*openBlogModal\('([a-z0-9-]+)'\)[^"]*"[^>]*>([\s\S]*?)<\/button>/g, '<a href="/blog/$1/">$2</a>')
+    .replace(/<button[^>]*onclick="[^"]*openSeminarioModal\((\d+)\)[^"]*"[^>]*>([\s\S]*?)<\/button>/g, '<a href="/seminario/$1/">$2</a>')
     .replace(/<button[^>]*onclick="[^"]*openInstructorPorNombre\([^)]*\)[^"]*"[^>]*>([\s\S]*?)<\/button>/g, '<strong>$1</strong>')
     .replace(/<button[^>]*onclick="[^"]*"[^>]*>([\s\S]*?)<\/button>/g, '$1')
     .replace(/\s+onclick="[^"]*"/g, '')

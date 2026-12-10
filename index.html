@@ -6326,12 +6326,12 @@ function switchTab(btn, id) {
   actualizarVisibilidadFiltroEscuela();
 }
 // Logos de organizaciones del hero: llevan al blog, pestaña Organizaciones, y abren
-// la entrada correspondiente si ya existe en BLOG_POSTS (Kenpo Kids aún no tiene).
+// la entrada correspondiente si ya existe en BLOG_POSTS.
 function abrirOrganizacion(id) {
   switchTabById('tab-organizaciones');
   const existe = typeof BLOG_POSTS !== 'undefined' && BLOG_POSTS.some(p => p.id === id);
   // Si la entrada existe, el modal se abre de inmediato y, detrás, la página se desplaza
-  // hasta la sección del blog; si no existe (Kenpo Kids aún), solo se desplaza.
+  // hasta la sección del blog; si no existe, solo se desplaza.
   if (existe) {
     openBlogModal(id);
     // Al cerrar, el foco vuelve a la pestaña Organizaciones (dentro del blog) y no al logo
@@ -7480,6 +7480,39 @@ const BLOG_POSTS = [
       <h4>Conclusión</h4>
       <p>«Stomp the Bullying» es una iniciativa que busca abordar el problema del acoso escolar de manera activa y efectiva, proporcionando a los niños las herramientas y el apoyo necesario para enfrentar y prevenir el acoso en sus comunidades. A través de la educación, el empoderamiento y la colaboración, podemos cambiar la realidad del acoso escolar y crear un entorno más seguro y saludable para todos los niños.</p>
       <p>El maestro <strong>Roberto Vidal</strong>, comprometido con la causa, obtuvo su certificación en el programa «Stomp the Bullying», convirtiéndose en parte integral del equipo. Dicha certificación fue otorgada por el maestro Sean Kelley y la coach Jocely González, quienes reconocieron el esfuerzo y dedicación de Vidal en la lucha contra el acoso escolar.</p>`
+  },
+  {
+    id: 'kenpo-kids', cat: 'Organizaciones', fecha: '2026-12-10',
+    titulo: 'Kenpo Kids: 10 años formando pequeños karatecas',
+    img: 'img/blog/kenpo-kids/portada.webp',
+    imgFull: 'img/blog/kenpo-kids/portada.webp',
+    excerpt: 'La historia de Kenpo Kids, el taller de Kenpo Karate para párvulos que nació en 2017 en un jardín infantil de Fundación Integra en Maipú, de la mano del maestro Roberto Vidal y la instructora María Elena Araya.',
+    contenido: `
+      <p><strong>Kenpo Kids</strong> es el programa de Kenpo Karate para los más pequeños de nuestra federación: niñas y niños de jardín infantil que, a través del juego y del arte marcial, aprenden disciplina, respeto, atención y vida activa. Nació en 2017 en el jardín infantil <strong>Bernardo O’Higgins de Maipú</strong>, de <strong>Fundación Integra</strong>, gracias al trabajo conjunto del maestro <strong>Roberto Vidal</strong> y de la instructora <strong>María Elena Araya</strong>, de la escuela International Rising Dragons Kenpo Studio. Esta es su historia, contada por quienes la hicieron posible.</p>
+      <h4>Un comienzo inesperado</h4>
+      <p>Todo partió con las tías del jardín. Primero tuvieron clases de actividad física, del estilo del aerobox, y a raíz de esa experiencia llegó el maestro Vidal a trabajar con el equipo educativo. Luego se sumaron los apoderados: el maestro realizó talleres para los papás y, poco a poco, se fue formando una verdadera familia en torno al Kenpo.</p>
+      <p>Más adelante, el jardín construyó una nueva sala. Para inaugurarla llegaron el pastor Juan Carlos y el padre Luis María a bendecirla, ambos vestidos con kimono, porque también practicaban. Ese día se realizó una clase especial y, por primera vez, participaron niños del jardín. El maestro llevó como ayudantes a algunos alumnos del taller de la Municipalidad.</p>
+      <h4>«Los cinco minutos más largos de mi vida»</h4>
+      <p>Aquella primera clase duró apenas unos 10 minutos, pero era la primera vez que el maestro Vidal trabajaba con niños tan pequeños. Hasta hoy lo recuerda como «los cinco minutos más largos de su vida»: estaba atento a cada respiración, a si los niños entendían y a que todo resultara bien. Al terminar, todos los niños estaban felices… y él, agotado.</p>
+      <p>Después, conversando con el equipo del jardín, vino la sorpresa: «Qué bonito el curso, los niños se portaron súper bien. El próximo año vamos a tratar de traerlo, a través de proyectos con la Municipalidad». La duda era enorme: si cinco minutos habían costado tanto, ¿cómo sería una clase de una hora? Pero en marzo el taller ya estaba funcionando, y el maestro comenzó a adaptar las clases a la edad de los niños, con juegos, técnicas de animales y rutinas pensadas para ellos.</p>
+      <h4>La prueba de fuego: el 10° Seminario Internacional</h4>
+      <p>Ese mismo año, en octubre de 2017, el maestro Vidal organizó el <strong>10° Seminario Internacional IVKS/CKF</strong>, con la visita de maestros de Estados Unidos pertenecientes a la Chinese Karate Federation (CKF) e instructores de Argentina y Brasil: el evento más grande realizado hasta entonces por nuestra federación. El viernes, en el <strong>Estadio Santiago Bueras de Maipú</strong>, se realizó una clase especial con los niños de Kenpo Kids, que contó con la presencia de la entonces alcaldesa de Maipú, <strong>Cathy Barriga</strong>.</p>
+      <p>Antes de comenzar, los niños corrían felices por todas partes: era un lugar enorme que no conocían. En el equipo del jardín había dudas sobre si, con tanto espacio y tanta emoción, los pequeños lograrían prestar atención. Pero bastó una sola indicación del maestro Vidal para que cada niño corriera a su lugar y tomara posición, tal como lo hacían en cada clase. Para el equipo educativo fue impresionante: los niños no sabían lo que era una presentación, pero ya tenían el ritmo, la atención y el orden que el Kenpo les había enseñado.</p>
+      <p><button type="button" class="blog-link" onclick="closeBlogModal(); openSeminarioModal(10)">Ver el 10° Seminario Internacional →</button></p>
+      <h4>Una disciplina que hace bien</h4>
+      <p>Esa jornada confirmó algo que el jardín ya había observado: los niños no solo aprenden técnicas, también aprenden a poner atención. Las disciplinas con reglas claras, como las artes marciales, son especialmente recomendadas para niños a quienes les cuesta concentrarse, incluidos aquellos con déficit atencional, porque les ayudan a ubicarse, a seguir instrucciones y a enfocarse. A temprana edad, el Kenpo entrega herramientas que los acompañan toda la vida: <strong>disciplina, constancia, vida saludable, respeto y lealtad</strong>.</p>
+      <p>Con los años, varios niños que pasaron por el taller se quedaron con las ganas de seguir, y sus familias los llevaron a continuar entrenando en otras escuelas.</p>
+      <h4>La «vida activa» como sello del jardín</h4>
+      <p>El impacto del taller llegó también al proyecto educativo. Cuando el jardín debió definir sus sellos institucionales, eligió la <strong>vida activa</strong>, inspirado en todo lo que había comenzado con Kenpo Kids. Un sello que promueve la salud y la actividad física en toda la comunidad educativa.</p>
+      <h4>El gran hito: Comparte Educación de Fundación Integra</h4>
+      <p>El momento más importante de estos años llegó en el seminario <strong>Comparte Educación</strong> de Fundación Integra, que reunió a directoras de jardines infantiles de todo Chile, junto al director general y a equipos de la casa central y de las regiones. De cada región llegaba un jardín a compartir una experiencia educativa, y el jardín postuló con el proyecto de Kenpo. Fue el único taller que realizó una demostración en vivo.</p>
+      <p>Sobre el escenario subieron cinco niños junto a la tía María Elena y el maestro Vidal, y dirigieron una clase completa: saludo, posturas, técnicas de animales y ejercicios, todos de pie. También se mostraron videos del trabajo realizado. Al empezar la actividad ocurrió algo inolvidable: todos los adultos del público se pusieron de pie para seguir la clase junto a los niños. La presentación causó un gran impacto y recibió muchas felicitaciones, porque nunca se había visto a niños tan pequeños aprendiendo artes marciales.</p>
+      <h4>Diez años de historia</h4>
+      <p>Lo que comenzó con una clase de 10 minutos se convirtió en un programa que, año a año, cierra nuevas generaciones de pequeños karatecas junto a sus familias y al equipo del jardín. Sabemos que los recursos hoy son más limitados, pero el compromiso es buscar siempre la forma de que Kenpo Kids continúe, porque estos diez años han demostrado que el Kenpo también se aprende —y se disfruta— desde la primera infancia.</p>
+      <p>A continuación compartimos algunos videos de las clases de Kenpo Kids en los jardines infantiles de Fundación Integra.</p>
+      <div class="maestro-modal-video-frame"><iframe src="https://www.youtube.com/embed/u_mCk5q78ng" title="Kenpo Kids en jardines Integra" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="maestro-modal-video-frame"><iframe src="https://www.youtube.com/embed/clr0jOFX48I" title="Kenpo Kids en jardines Integra (segundo video)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p><button type="button" class="blog-link" onclick="closeBlogModal(); openBlogModal('karate-kids-2024')">Leer: ¡Culmina una nueva generación de Karate Kids! →</button></p>`
   }
 ];
 
