@@ -2247,6 +2247,9 @@ button.escuela-icon:hover {
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
 }
+.blog-grid[data-cat="Organizaciones"] { grid-template-columns: repeat(2, 1fr); }
+.blog-grid[data-cat="Organizaciones"] .blog-img { aspect-ratio: 21/9; }
+@media (max-width: 640px) { .blog-grid[data-cat="Organizaciones"] .blog-img { aspect-ratio: 16/9; } .blog-grid[data-cat="Organizaciones"] { grid-template-columns: 1fr; } }
 .blog-card {
   background: var(--bg-card);
   border: 1px solid rgba(228,87,46,0.15);
@@ -7562,6 +7565,12 @@ function getBlogPosts(cat) {
   if (cat === 'Noticias' && blogEscuelaFiltro !== 'Todas') {
     posts = posts.filter(p => (p.escuelas || []).includes(blogEscuelaFiltro));
   }
+  if (cat === 'Organizaciones') {
+    // Mismo orden que la franja de organizaciones de la portada.
+    const orden = ['pka-worldwide', 'superfoot-system', 'stomp-the-bullying', 'kenpo-kids'];
+    const pos = p => { const i = orden.indexOf(p.id); return i < 0 ? orden.length : i; };
+    return posts.slice().sort((a, b) => pos(a) - pos(b) || (b.fecha || '').localeCompare(a.fecha || ''));
+  }
   return posts.slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
 }
 
@@ -7687,16 +7696,18 @@ function verActividadesEscuela(id) {
 // un paginador (mismo estilo que Escuelas/Instructores) bajo su grilla. Cada categoría
 // recuerda su propia página.
 const BLOG_PAGE_SIZE = 3;
+// Organizaciones muestra sus entradas juntas (2 × 2) en una sola página.
+const blogPageSize = cat => cat === 'Organizaciones' ? 4 : BLOG_PAGE_SIZE;
 const blogPage = { Recientes: 1, Noticias: 1, Historia: 1, Bienestar: 1, Organizaciones: 1 };
 const BLOG_TAB_BY_CAT = { Recientes: 'tab-recientes', Noticias: 'tab-noticias', Historia: 'tab-historia', Bienestar: 'tab-bienestar', Organizaciones: 'tab-organizaciones' };
 function renderBlogCategory(cat) {
   const gridEl = document.querySelector(`#blogs .blog-grid[data-cat="${cat}"]`);
   const pagerEl = document.querySelector(`#blogs .blog-pager[data-cat="${cat}"]`);
   const posts = getBlogPosts(cat);
-  const totalPages = Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(posts.length / blogPageSize(cat)));
   blogPage[cat] = Math.min(blogPage[cat], totalPages);
-  const start = (blogPage[cat] - 1) * BLOG_PAGE_SIZE;
-  gridEl.innerHTML = posts.slice(start, start + BLOG_PAGE_SIZE).map(blogCardHTML).join('');
+  const start = (blogPage[cat] - 1) * blogPageSize(cat);
+  gridEl.innerHTML = posts.slice(start, start + blogPageSize(cat)).map(blogCardHTML).join('');
   // Las tarjetas se generan después de que el observer de scroll-reveal ya registró los
   // .reveal estáticos, así que se registran aquí explícitamente.
   gridEl.querySelectorAll('.blog-card.reveal').forEach(c => observer.observe(c));
@@ -7722,7 +7733,7 @@ function renderBlogCategory(cat) {
 // retroceder, la última. Devuelve false si no hay más páginas en esa dirección (para que
 // el cursor pueda continuar hacia la categoría vecina).
 function goBlogPage(cat, direction) {
-  const totalPages = Math.max(1, Math.ceil(getBlogPosts(cat).length / BLOG_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(getBlogPosts(cat).length / blogPageSize(cat)));
   const newPage = blogPage[cat] + direction;
   if (newPage < 1 || newPage > totalPages) return false;
   blogPage[cat] = newPage;
@@ -7739,7 +7750,7 @@ function goBlogCategory(cat, direction) {
   const cats = Array.from(document.querySelectorAll('#blogs .blog-grid[data-cat]')).map(g => g.dataset.cat);
   const nextCat = cats[cats.indexOf(cat) + direction];
   if (!nextCat) return;
-  const totalPages = Math.max(1, Math.ceil(getBlogPosts(nextCat).length / BLOG_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(getBlogPosts(nextCat).length / blogPageSize(nextCat)));
   blogPage[nextCat] = direction === 1 ? 1 : totalPages;
   renderBlogCategory(nextCat);
   switchTabById(BLOG_TAB_BY_CAT[nextCat]);
@@ -7911,7 +7922,7 @@ document.getElementById('blogModal').addEventListener('click', function(e) {
       const cat = document.querySelector('#blogs .blog-panel.active .blog-grid')?.dataset.cat;
       if (!cat) return;
       const dir = e.key === 'ArrowRight' ? 1 : -1;
-      const totalPages = Math.max(1, Math.ceil(getBlogPosts(cat).length / BLOG_PAGE_SIZE));
+      const totalPages = Math.max(1, Math.ceil(getBlogPosts(cat).length / blogPageSize(cat)));
       const newPage = blogPage[cat] + dir;
       if (newPage >= 1 && newPage <= totalPages) {
         blogPage[cat] = newPage;
@@ -7993,7 +8004,7 @@ document.getElementById('blogModal').addEventListener('click', function(e) {
         // Cambia directamente de página manteniendo el foco sobre el número activo
         // (el paginador se re-renderiza, así que se vuelve a buscar el botón).
         const dir = e.key === 'ArrowRight' ? 1 : -1;
-        const totalPages = Math.max(1, Math.ceil(getBlogPosts(cat).length / BLOG_PAGE_SIZE));
+        const totalPages = Math.max(1, Math.ceil(getBlogPosts(cat).length / blogPageSize(cat)));
         const newPage = blogPage[cat] + dir;
         if (newPage >= 1 && newPage <= totalPages) {
           blogPage[cat] = newPage;
@@ -11304,7 +11315,7 @@ initCardSearch({
       renderBlogEscuelaFiltro();
     }
     const posts = getBlogPosts(post.cat);
-    blogPage[post.cat] = Math.floor(posts.indexOf(post) / BLOG_PAGE_SIZE) + 1;
+    blogPage[post.cat] = Math.floor(posts.indexOf(post) / blogPageSize(post.cat)) + 1;
     renderBlogCategory(post.cat);
     const card = Array.from(document.querySelectorAll(`#blogs .blog-grid[data-cat="${post.cat}"] .blog-card`))
       .find(c => c.querySelector('.blog-title')?.textContent.trim() === post.titulo);
