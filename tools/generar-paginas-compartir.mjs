@@ -274,7 +274,7 @@ main{max-width:800px;margin:0 auto;padding:26px 20px 50px}
 h1{font-family:'Cinzel',serif;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.25;color:var(--ac);margin:14px 0 8px}
 .meta{color:var(--mu);font-size:1rem;margin:0}.metarow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px}
 .share{display:flex;align-items:center;gap:12px;margin:26px 0 0;padding-top:16px;border-top:1px solid var(--bd);font-weight:700;color:var(--ac)}.dek{font-size:1.15rem;color:var(--mu)}
-.cover img{border-radius:16px;width:100%;margin-bottom:20px}
+.cover{position:relative;width:100%;aspect-ratio:16/9;max-height:38vh;margin:0 0 20px!important;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,rgba(228,87,46,.3),rgba(36,26,20,1))}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover.is-logo img{object-fit:contain;padding:1.5rem;box-sizing:border-box}.maestro-modal-video-frame{position:relative;aspect-ratio:16/9;margin:1.5rem 0 0;border-radius:8px;overflow:hidden;background:#000}.maestro-modal-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .afiches{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:0 0 24px}.afiches strong{display:block;color:var(--ac);margin-bottom:10px}.afiches img{margin:0 auto 10px;border-radius:10px;max-height:900px;width:auto}
 article h4{font-family:'Cinzel',serif;color:var(--ac);font-size:1.3rem;margin:30px 0 8px}article p{margin:0 0 16px}article ul{padding-left:22px}article strong{color:#fff}
 .galeria h2{font-family:'Cinzel',serif;color:var(--ac);font-size:1.3rem;margin:34px 0 12px}.galeria div{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.galeria img{aspect-ratio:1;object-fit:cover;border-radius:10px;width:100%}
@@ -296,14 +296,14 @@ footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.95rem;padding:2
     ${cats.map(c => `<span class="cat">${esc(c)}</span>`).join('')}
     <h1>${esc(p.titulo)}</h1>
     <div class="metarow"><p class="meta">KenpoChile.cl${p.fecha ? ` · <time datetime="${p.fecha}">${fechaLarga(p.fecha)}</time>` : ''}</p>${boton}</div>
-    <figure class="cover" style="margin:0"><img src="${portada}" alt="${esc(p.titulo)}" fetchpriority="high"></figure>
+    <figure class="cover${p.cat === 'Organizaciones' ? ' is-logo' : ''}"><img src="${portada}" alt="${esc(p.titulo)}" fetchpriority="high"></figure>
     ${afiches ? `<div class="afiches"><strong>Afiches del evento</strong>${afiches}</div>` : ''}
     ${contenidoEstatico(p.contenido)}
     ${boton ? `<div class="share"><span>Comparte este artículo</span>${boton}</div>` : ''}
   </article>
   ${galeria ? `<section class="galeria" aria-label="Galería"><h2>Galería</h2><div>${galeria}</div></section>` : ''}
-  ${anuncioGestix(p.titulo)}
   <section class="box" aria-label="Encuentra tu escuela"><h2>¿Quieres entrenar Kenpo?</h2><p>Hay escuelas de la federación a lo largo de Chile. Encuentra la más cercana y agenda tu clase.</p><a class="btn" href="/#escuelas">Ver escuelas</a></section>
+  ${anuncioGestix(p.titulo)}
   ${relacionados.length ? `<section class="more" aria-label="Más artículos"><h2>Más de ${esc(cats[0])}</h2><ul>${relacionados.map(x => `<li><a href="/blog/${x.id}/">${esc(x.titulo)}</a></li>`).join('')}</ul></section>` : ''}
   <p><a href="/#blogs">← Volver al blog</a></p>
 </main>
