@@ -7848,7 +7848,7 @@ function closeBlogModal() {
   const modal = document.getElementById('blogModal');
   if (!modal.classList.contains('open')) return;
   modal.classList.remove('is-open');
-  setTimeout(() => modal.classList.remove('open'), 220);
+  setTimeout(() => { if (!modal.classList.contains('is-open')) modal.classList.remove('open'); }, 220);
   if (blogModalTrigger) { blogModalTrigger.focus({ preventScroll: true }); blogModalTrigger = null; }
   if (/^#blog=/.test(location.hash)) history.replaceState(null, '', '#blogs');
 }
