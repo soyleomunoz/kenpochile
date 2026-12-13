@@ -679,7 +679,7 @@ section { padding: 6rem 2rem; }
 /* Halo naranja (mismo del retrato del hero) solo en el borde derecho/inferior de los maestros:
    capa pre-renderizada (img/lineaje-halo.png, con 60 px de margen por lado) detrás de la imagen. */
 .inst-visual-halo {
-  position: absolute; left: -6.6667%; top: -6%; width: 113.3333%; height: auto;
+  position: absolute; left: -13.3333%; top: -12%; width: 126.6667%; height: auto;
   z-index: 0; pointer-events: none; opacity: 0; transform: scale(1.05);
   transition: opacity 0.8s var(--ease-out) 0.3s, transform 0.4s ease;
 }
@@ -713,7 +713,7 @@ section { padding: 6rem 2rem; }
 }
 .inst-visual.visible .inst-visual-img:hover {
   transform: scale(1.015) translateY(-6px);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px var(--glow-primary);
+  box-shadow: none; /* sin recuadro: solo la imagen y su halo */
 }
 /* Amanecer: continúa el horizonte de luz de "Sobre Nosotros". */
 #cita-ed-parker {
