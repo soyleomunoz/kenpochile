@@ -1979,21 +1979,31 @@ button.escuela-icon:hover {
 }
 
 /* ── QUIZ KENPO ── */
-#quiz {
+#kenpogame {
   background:
     radial-gradient(ellipse 70% 55% at 94% 8%, rgba(228,87,46,0.26) 0%, transparent 60%),
     radial-gradient(ellipse 60% 50% at 4% 96%, rgba(245,166,35,0.16) 0%, transparent 55%),
     linear-gradient(160deg,#14100D 0%,#1C130C 55%,#14100D 100%);
 }
-.quiz-card {
-  max-width: 860px; margin: 2.5rem auto 0;
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 2rem 2rem 2.2rem;
-  box-shadow: 0 18px 60px rgba(0,0,0,0.4);
-  scroll-margin-top: 90px;
-}
+.kg-promo { max-width: 860px; margin: 2.5rem auto 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center;
+  background: var(--glass); border: 1px solid var(--border); border-radius: 14px; padding: 2rem 2.2rem; box-shadow: 0 18px 60px rgba(0,0,0,0.4); }
+.kg-promo ul { list-style: none; margin: 0; padding: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.5; color: var(--text-muted); }
+.kg-promo li { padding-left: 1.2rem; position: relative; margin-bottom: .5rem; }
+.kg-promo li::before { content: ''; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--secondary); }
+.kg-promo-cta { text-align: center; }
+.kg-promo-cta small { display: block; margin-top: .8rem; font-family: 'Rajdhani', sans-serif; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; color: var(--text-muted); }
+.kg-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10000; align-items: center; justify-content: center;
+  backdrop-filter: blur(10px); padding: 1.5rem 1rem; opacity: 0; transition: opacity 220ms var(--ease-out); }
+.kg-modal.open { display: flex; } .kg-modal.is-open { opacity: 1; }
+.kg-modal-content { position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; max-width: 860px; width: 100%;
+  max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 45px var(--glow-gold); transform: scale(0.94); transition: transform 220ms var(--ease-out); }
+.kg-modal.is-open .kg-modal-content { transform: scale(1); }
+.kg-modal .lightbox-close { z-index: 7; }
+.kg-modal-scroll { overflow-y: auto; padding: 1.6rem 2rem 2rem; }
+.kg-brand { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1rem; letter-spacing: .08em; color: var(--text-main); text-align: center; margin: 0 2rem 1.2rem; }
+.kg-brand span { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+@media (max-width: 760px) { .kg-promo { grid-template-columns: 1fr; padding: 1.5rem 1.3rem; } .kg-modal-scroll { padding: 1.4rem 1.1rem 1.6rem; } }
+@media (prefers-reduced-motion: reduce) { .kg-modal, .kg-modal-content { transition: none; } }
 .quiz-h { font-family: 'Cinzel', serif; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; color: var(--text-main); margin: 0 0 .5rem; text-align: center; }
 .quiz-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-muted); text-align: center; margin: 0 0 1.6rem; }
 .quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -2053,7 +2063,6 @@ button.escuela-icon:hover {
 .quiz-review li b { color: var(--text-main); font-weight: 600; }
 .quiz-review ul { list-style: none; padding: 0; margin: 0; }
 @media (max-width: 760px) {
-  .quiz-card { padding: 1.3rem 1.1rem 1.5rem; }
   .quiz-choices, .quiz-opts { grid-template-columns: 1fr; }
   .quiz-belts { grid-template-columns: repeat(2, 1fr); }
   .quiz-next { margin-left: 0; width: 100%; justify-content: center; }
@@ -4288,7 +4297,7 @@ footer {
     <li><a href="#seminarios">Seminarios</a></li>
     <li><a href="#blogs">Blog</a></li>
     <li><a href="#programa-tecnico">Programa Técnico</a></li>
-    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#kenpogame">KenpoGame</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contacto" class="nav-cta">Inscríbete</a></li>
   </ul>
@@ -4312,7 +4321,7 @@ footer {
   <a href="#seminarios" onclick="closeMobile()">Seminarios</a>
   <a href="#blogs" onclick="closeMobile()">Blog</a>
   <a href="#programa-tecnico" onclick="closeMobile()">Programa Técnico</a>
-  <a href="#quiz" onclick="closeMobile()">Quiz</a>
+  <a href="#kenpogame" onclick="closeMobile()">KenpoGame</a>
   <a href="#faq" onclick="closeMobile()">FAQ</a>
   <a href="#contacto" onclick="closeMobile()">Contacto</a>
 </div>
@@ -4973,16 +4982,33 @@ footer {
   </div>
 </section>
 
-<!-- Quiz Kenpo -->
-<section id="quiz">
+<!-- KenpoGame -->
+<section id="kenpogame">
   <div class="section-inner">
     <div class="section-label">Entrena tu Kenpo</div>
-    <h2 class="section-title">Quiz <span>Kenpo</span></h2>
+    <h2 class="section-title">Kenpo<span>Game</span></h2>
     <div class="divider"></div>
-    <p class="section-subtitle">Pon a prueba lo que sabes y aprende jugando: 10 preguntas con alternativas, según tu nivel. Después de cada respuesta te explicamos la correcta.</p>
-    <div class="quiz-card" id="quizApp" aria-live="polite"></div>
+    <p class="section-subtitle">Pon a prueba lo que sabes y aprende jugando. Elige si eres visitante o alumno y te haremos preguntas acordes a tu nivel.</p>
+    <div class="kg-promo">
+      <ul>
+        <li>10 preguntas con alternativas por partida</li>
+        <li>Preguntas de tu cinturón: técnicas, sets, formas y teoría</li>
+        <li>Si recién conoces el Kenpo: historia, filosofía y sistema de grados</li>
+        <li>Te explicamos la respuesta correcta después de cada pregunta</li>
+      </ul>
+      <div class="kg-promo-cta"><button type="button" class="btn-primary" data-kg-open>Jugar KenpoGame</button><small>Gratis · sin registro</small></div>
+    </div>
   </div>
 </section>
+<div id="kenpoGameModal" class="kg-modal" role="dialog" aria-modal="true" aria-labelledby="kgTitle">
+  <div class="kg-modal-content">
+    <button type="button" class="lightbox-close" data-kg-close aria-label="Cerrar"><svg class="icon"><use href="#icon-x"/></svg></button>
+    <div class="kg-modal-scroll" id="kgScroll">
+      <div class="kg-brand" id="kgTitle">Kenpo<span>Game</span></div>
+      <div id="quizApp" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
 
 <!-- Videos -->
 <section id="videos">
@@ -12480,7 +12506,7 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
   let S = { nivel: null, qs: [], i: 0, score: 0, streak: 0, best: 0, fails: [], done: false };
   const nivelKey = n => n.tipo === 'visitante' ? 'visitante' : B[n.max].id;
   const nivelTxt = n => n.tipo === 'visitante' ? 'Visitante' : 'Alumno · ' + label(B[n.max]);
-  const reveal = () => { const r = app.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .5) app.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const reveal = () => { const sc = document.getElementById('kgScroll'); if (sc) sc.scrollTop = 0; };
 
   function viewStart() {
     app.innerHTML = '<h3 class="quiz-h">¿Quién eres?</h3><p class="quiz-sub">Elige tu nivel y te haremos preguntas acordes a lo que deberías saber.</p>' +
@@ -12515,7 +12541,7 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
   function result() {
     const k = nivelKey(S.nivel), pct = S.score / S.qs.length, prev = loadBest()[k] || 0, nuevo = S.score > prev; saveBest(k, S.score);
     const t = pct >= .9 ? '¡Cinturón negro del conocimiento!' : pct >= .7 ? '¡Gran nivel, sigue así!' : pct >= .5 ? 'Vas bien: a seguir entrenando' : 'Estás comenzando: repasa y vuelve a intentarlo';
-    const msg = 'Saqué ' + S.score + '/' + S.qs.length + ' en el Quiz Kenpo de KenpoChile.cl. ¿Me superas? https://kenpochile.cl/#quiz';
+    const msg = 'Saqué ' + S.score + '/' + S.qs.length + ' en el KenpoGame de KenpoChile.cl. ¿Me superas? https://kenpochile.cl/#kenpogame';
     app.innerHTML = '<h3 class="quiz-h">' + esc(t) + '</h3><div class="quiz-score">' + S.score + ' / ' + S.qs.length + '</div>' +
       '<div class="quiz-best">' + esc(nivelTxt(S.nivel)) + ' · ' + (nuevo && S.score > 0 ? 'Nuevo mejor puntaje' : 'Mejor puntaje: ' + Math.max(prev, S.score) + ' / ' + S.qs.length) + '</div>' +
       '<div class="quiz-actions"><button type="button" class="btn-primary" data-q="again">Jugar de nuevo</button>' +
@@ -12536,6 +12562,16 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
     else if (a === 'inicio') { viewStart(); reveal(); }
   });
   viewStart();
+
+  /* Modal: abrir/cerrar (botón, cruz, clic fuera y Esc) */
+  const modal = document.getElementById('kenpoGameModal'); let trigger = null;
+  const openKG = t => { trigger = t || document.activeElement; modal.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('is-open'))); modal.querySelector('[data-kg-close]').focus({ preventScroll: true }); reveal(); };
+  const closeKG = () => { if (!modal.classList.contains('open')) return; modal.classList.remove('is-open'); document.documentElement.style.overflow = '';
+    setTimeout(() => modal.classList.remove('open'), 220); if (trigger && trigger.focus) trigger.focus({ preventScroll: true }); trigger = null; };
+  document.querySelectorAll('[data-kg-open]').forEach(b => b.addEventListener('click', () => openKG(b)));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-kg-close]')) closeKG(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKG(); });
 })();
 </script>
 <script id="pp-script">
