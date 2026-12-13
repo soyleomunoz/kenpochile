@@ -12385,7 +12385,7 @@ window.TRACKING = {
     }
   }
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('.gx-ad')) return;
     var h = a.getAttribute('href') || '';
     if (isCheckout(a)) { forward(a); track('InitiateCheckout', T.googleAdsCheckoutLabel); }
     else if (isSchedule(a)) track('Schedule', T.googleAdsLeadLabel);
