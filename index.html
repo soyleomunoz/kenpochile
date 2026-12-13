@@ -2057,6 +2057,12 @@ button.escuela-icon:hover {
 .quiz-score { font-family: 'Cinzel', serif; font-size: clamp(2.6rem, 8vw, 4.4rem); text-align: center; line-height: 1; margin: .4rem 0 .2rem;
   background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .quiz-best { text-align: center; font-family: 'Rajdhani', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: .82rem; color: var(--text-muted); margin-bottom: 1.4rem; }
+.quiz-share { margin-top: 1.6rem; text-align: center; }
+.quiz-share h4 { font-family: 'Rajdhani', sans-serif; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; color: var(--text-muted); margin: 0 0 .8rem; font-weight: 700; }
+.quiz-share .quiz-actions { margin-top: 0; }
+.quiz-btn2 { display: inline-flex; align-items: center; gap: .5rem; background: transparent; color: var(--text-main); border: 1px solid rgba(228,87,46,.55); border-radius: 4px; padding: .7rem 1.3rem; cursor: pointer; text-decoration: none;
+  font-family: 'Rajdhani', sans-serif; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: border-color .25s, background .25s, transform .25s var(--ease-out); }
+.quiz-btn2:hover, .quiz-btn2:focus-visible { border-color: var(--accent); background: rgba(228,87,46,.12); transform: translateY(-2px); }
 .quiz-review { margin-top: 1.6rem; border-top: 1px solid var(--border); padding-top: 1.2rem; }
 .quiz-review h4 { font-family: 'Rajdhani', sans-serif; letter-spacing: .16em; text-transform: uppercase; font-size: .85rem; color: var(--secondary); margin: 0 0 .8rem; }
 .quiz-review li { font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; line-height: 1.5; color: var(--text-muted); margin-bottom: .7rem; }
@@ -12503,6 +12509,41 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
   const loadBest = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const saveBest = (k, v) => { try { const b = loadBest(); if (!(b[k] >= v)) { b[k] = v; localStorage.setItem(KEY, JSON.stringify(b)); return true; } } catch (e) {} return false; };
 
+  const URL_JUEGO = 'https://kenpochile.cl/#kenpogame';
+  /* Tarjeta del resultado (1080x1350, formato vertical de Instagram) dibujada en un canvas. */
+  async function tarjeta() {
+    try { await Promise.all([document.fonts.load('700 80px Cinzel'), document.fonts.load('700 30px Rajdhani'), document.fonts.load('italic 500 40px "Cormorant Garamond"')]); } catch (e) {}
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#14100D'); g.addColorStop(.6, '#1C120B'); g.addColorStop(1, '#3A2010'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const r = x.createRadialGradient(W / 2, H * .95, 0, W / 2, H * .95, 700); r.addColorStop(0, 'rgba(245,166,35,.45)'); r.addColorStop(.5, 'rgba(228,87,46,.2)'); r.addColorStop(1, 'rgba(228,87,46,0)'); x.fillStyle = r; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(228,87,46,.55)'; x.lineWidth = 3; x.strokeRect(36, 36, W - 72, H - 72);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.fillStyle = '#F97316'; x.font = '700 34px Rajdhani, sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '10px'; x.fillText('KENPOCHILE.CL', W / 2, 130); if ('letterSpacing' in x) x.letterSpacing = '0px';
+    x.font = '700 120px Cinzel, serif'; const a = 'Kenpo', b = 'Game', wa = x.measureText(a).width, wb = x.measureText(b).width, x0 = (W - wa - wb) / 2;
+    x.textAlign = 'left'; x.fillStyle = '#FFF7ED'; x.fillText(a, x0, 270); x.fillStyle = '#F5A623'; x.fillText(b, x0 + wa, 270); x.textAlign = 'center';
+    let y = 330;
+    if (S.nivel.tipo === 'alumno') { try { const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = B[S.nivel.max].img; });
+      x.drawImage(im, W / 2 - 150, y, 300, 231); y += 250; } catch (e) {} }
+    x.fillStyle = '#D9C4B4'; x.font = '700 42px Rajdhani, sans-serif'; x.fillText(nivelTxt(S.nivel).toUpperCase(), W / 2, y + 50);
+    const gs = x.createLinearGradient(0, y + 80, 0, y + 400); gs.addColorStop(0, '#F5A623'); gs.addColorStop(1, '#E4572E'); x.fillStyle = gs; x.font = '700 300px Cinzel, serif';
+    x.fillText(S.score + '/' + S.qs.length, W / 2, y + 380);
+    x.fillStyle = '#FFF7ED'; x.font = '700 54px Cinzel, serif';
+    const words = (S.titulo || '').split(' '); let line = '', ly = y + 480; words.forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > W - 200 && line) { x.fillText(line, W / 2, ly); line = w; ly += 70; } else line = t; }); if (line) x.fillText(line, W / 2, ly);
+    x.fillStyle = '#D9C4B4'; x.font = 'italic 500 52px "Cormorant Garamond", serif'; x.fillText('¿Me superas?', W / 2, H - 150);
+    x.fillStyle = '#F97316'; x.font = '700 40px Rajdhani, sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '4px'; x.fillText('kenpochile.cl/#kenpogame', W / 2, H - 85);
+    return new Promise(ok => c.toBlob(ok, 'image/png'));
+  }
+  async function compartir(modo) {
+    const blob = await tarjeta(); if (!blob) return;
+    const file = new File([blob], 'kenpogame-resultado.png', { type: 'image/png' });
+    const msg = 'Saqué ' + S.score + '/' + S.qs.length + ' en el KenpoGame de KenpoChile.cl. ¿Me superas?';
+    if (modo === 'share' && navigator.share) {
+      try { if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: msg + ' ' + URL_JUEGO, title: 'KenpoGame' }); else await navigator.share({ title: 'KenpoGame', text: msg, url: URL_JUEGO }); } catch (e) {}
+      return;
+    }
+    const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'kenpogame-resultado.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  }
+
   let S = { nivel: null, qs: [], i: 0, score: 0, streak: 0, best: 0, fails: [], done: false };
   const nivelKey = n => n.tipo === 'visitante' ? 'visitante' : B[n.max].id;
   const nivelTxt = n => n.tipo === 'visitante' ? 'Visitante' : 'Alumno · ' + label(B[n.max]);
@@ -12540,13 +12581,17 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
   }
   function result() {
     const k = nivelKey(S.nivel), pct = S.score / S.qs.length, prev = loadBest()[k] || 0, nuevo = S.score > prev; saveBest(k, S.score);
-    const t = pct >= .9 ? '¡Cinturón negro del conocimiento!' : pct >= .7 ? '¡Gran nivel, sigue así!' : pct >= .5 ? 'Vas bien: a seguir entrenando' : 'Estás comenzando: repasa y vuelve a intentarlo';
+    const t = S.titulo = pct >= .9 ? '¡Cinturón negro del conocimiento!' : pct >= .7 ? '¡Gran nivel, sigue así!' : pct >= .5 ? 'Vas bien: a seguir entrenando' : 'Estás comenzando: repasa y vuelve a intentarlo';
     const msg = 'Saqué ' + S.score + '/' + S.qs.length + ' en el KenpoGame de KenpoChile.cl. ¿Me superas? https://kenpochile.cl/#kenpogame';
     app.innerHTML = '<h3 class="quiz-h">' + esc(t) + '</h3><div class="quiz-score">' + S.score + ' / ' + S.qs.length + '</div>' +
       '<div class="quiz-best">' + esc(nivelTxt(S.nivel)) + ' · ' + (nuevo && S.score > 0 ? 'Nuevo mejor puntaje' : 'Mejor puntaje: ' + Math.max(prev, S.score) + ' / ' + S.qs.length) + '</div>' +
       '<div class="quiz-actions"><button type="button" class="btn-primary" data-q="again">Jugar de nuevo</button>' +
-      '<a class="btn-primary" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">Compartir por WhatsApp</a>' +
       '<button type="button" class="quiz-link" data-q="inicio">Cambiar de nivel</button></div>' +
+      '<div class="quiz-share"><h4>Comparte tu resultado</h4><div class="quiz-actions">' +
+      '<a class="quiz-btn2" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">WhatsApp</a>' +
+      '<a class="quiz-btn2" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(URL_JUEGO) + '">Facebook</a>' +
+      (navigator.share ? '<button type="button" class="quiz-btn2" data-q="share">Compartir…</button>' : '') +
+      '<button type="button" class="quiz-btn2" data-q="img">Descargar imagen (Instagram)</button></div></div>' +
       (S.fails.length ? '<div class="quiz-review"><h4>Para repasar</h4><ul>' + S.fails.map(q => '<li><b>' + esc(q.q) + '</b><br>' + esc(q.o[q.a]) + ' — ' + esc(q.e) + '</li>').join('') + '</ul></div>' : '');
     reveal();
   }
@@ -12559,6 +12604,7 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
     else if (a === 'ans') answer(+b.dataset.k);
     else if (a === 'next') { if (S.i >= S.qs.length - 1) result(); else { S.i++; viewQ(); } }
     else if (a === 'again') start(S.nivel);
+    else if (a === 'share' || a === 'img') compartir(a);
     else if (a === 'inicio') { viewStart(); reveal(); }
   });
   viewStart();
