@@ -1978,6 +1978,88 @@ button.escuela-icon:hover {
   letter-spacing: 0.05em; text-transform: uppercase;
 }
 
+/* ── QUIZ KENPO ── */
+#quiz {
+  background:
+    radial-gradient(ellipse 70% 55% at 94% 8%, rgba(228,87,46,0.26) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 4% 96%, rgba(245,166,35,0.16) 0%, transparent 55%),
+    linear-gradient(160deg,#14100D 0%,#1C130C 55%,#14100D 100%);
+}
+.quiz-card {
+  max-width: 860px; margin: 2.5rem auto 0;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem 2rem 2.2rem;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.4);
+  scroll-margin-top: 90px;
+}
+.quiz-h { font-family: 'Cinzel', serif; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; color: var(--text-main); margin: 0 0 .5rem; text-align: center; }
+.quiz-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-muted); text-align: center; margin: 0 0 1.6rem; }
+.quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.quiz-choice {
+  display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; text-align: left;
+  background: var(--bg-card); border: 1px solid rgba(228,87,46,0.25); border-radius: 10px;
+  padding: 1.3rem 1.3rem 1.2rem; color: var(--text-main); cursor: pointer; font: inherit;
+  transition: transform .3s var(--ease-out), border-color .3s, box-shadow .3s;
+}
+.quiz-choice:hover, .quiz-choice:focus-visible { transform: translateY(-3px); border-color: var(--secondary); box-shadow: 0 10px 34px rgba(0,0,0,.4), 0 0 24px -6px var(--glow-primary); }
+.quiz-choice strong { font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--accent); }
+.quiz-choice span { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--text-muted); line-height: 1.45; }
+.quiz-belts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+.quiz-belt {
+  display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center;
+  background: var(--bg-card); border: 1px solid rgba(228,87,46,0.18); border-radius: 8px;
+  padding: .8rem .5rem; color: var(--text-main); cursor: pointer; font: inherit;
+  transition: transform .3s var(--ease-out), border-color .3s;
+}
+.quiz-belt:hover, .quiz-belt:focus-visible { transform: translateY(-3px); border-color: var(--secondary); }
+.quiz-belt img { width: 4rem; height: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
+.quiz-belt b { font-family: 'Rajdhani', sans-serif; font-size: .85rem; letter-spacing: .06em; line-height: 1.2; }
+.quiz-belt small { font-size: .72rem; color: var(--text-muted); }
+.quiz-back, .quiz-link {
+  background: none; border: 0; color: var(--text-muted); cursor: pointer; font-family: 'Rajdhani', sans-serif;
+  font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; padding: .5rem .2rem;
+}
+.quiz-back:hover, .quiz-link:hover { color: var(--accent); }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: 'Rajdhani', sans-serif; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .8rem; }
+.quiz-top b { color: var(--accent); }
+.quiz-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 1.6rem; }
+.quiz-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width .5s var(--ease-out); }
+.quiz-tag { font-family: 'Rajdhani', sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--secondary); margin-bottom: .6rem; }
+.quiz-q { font-family: 'Cinzel', serif; font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.35; color: var(--text-main); margin: 0 0 1.4rem; }
+.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.quiz-opt {
+  text-align: left; background: var(--bg-card); border: 1px solid rgba(228,87,46,0.25); border-radius: 8px;
+  padding: .95rem 1.1rem; color: var(--text-main); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.35;
+  cursor: pointer; transition: border-color .25s, background .25s, transform .25s var(--ease-out);
+}
+.quiz-opt:hover:not(:disabled), .quiz-opt:focus-visible { border-color: var(--secondary); transform: translateY(-2px); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt.is-ok { border-color: #4ade80; background: rgba(74,222,128,.12); }
+.quiz-opt.is-bad { border-color: #f87171; background: rgba(248,113,113,.12); }
+.quiz-opt.is-dim { opacity: .5; }
+.quiz-fb { margin-top: 1.3rem; padding: 1rem 1.2rem; border-left: 3px solid var(--secondary); background: rgba(228,87,46,0.08); border-radius: 0 8px 8px 0; font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; line-height: 1.55; color: var(--text-muted); }
+.quiz-fb strong { display: block; font-family: 'Rajdhani', sans-serif; letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; margin-bottom: .2rem; }
+.quiz-fb.ok strong { color: #4ade80; } .quiz-fb.bad strong { color: #f87171; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.4rem; }
+.quiz-next { margin-left: auto; }
+.quiz-score { font-family: 'Cinzel', serif; font-size: clamp(2.6rem, 8vw, 4.4rem); text-align: center; line-height: 1; margin: .4rem 0 .2rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.quiz-best { text-align: center; font-family: 'Rajdhani', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: .82rem; color: var(--text-muted); margin-bottom: 1.4rem; }
+.quiz-review { margin-top: 1.6rem; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+.quiz-review h4 { font-family: 'Rajdhani', sans-serif; letter-spacing: .16em; text-transform: uppercase; font-size: .85rem; color: var(--secondary); margin: 0 0 .8rem; }
+.quiz-review li { font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; line-height: 1.5; color: var(--text-muted); margin-bottom: .7rem; }
+.quiz-review li b { color: var(--text-main); font-weight: 600; }
+.quiz-review ul { list-style: none; padding: 0; margin: 0; }
+@media (max-width: 760px) {
+  .quiz-card { padding: 1.3rem 1.1rem 1.5rem; }
+  .quiz-choices, .quiz-opts { grid-template-columns: 1fr; }
+  .quiz-belts { grid-template-columns: repeat(2, 1fr); }
+  .quiz-next { margin-left: 0; width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .quiz-bar i, .quiz-opt, .quiz-choice, .quiz-belt { transition: none; } }
+
 /* ── MODAL PROGRAMA TÉCNICO ── */
 .programa-modal {
   display: none; position: fixed; inset: 0;
@@ -4206,6 +4288,7 @@ footer {
     <li><a href="#seminarios">Seminarios</a></li>
     <li><a href="#blogs">Blog</a></li>
     <li><a href="#programa-tecnico">Programa Técnico</a></li>
+    <li><a href="#quiz">Quiz</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contacto" class="nav-cta">Inscríbete</a></li>
   </ul>
@@ -4229,6 +4312,7 @@ footer {
   <a href="#seminarios" onclick="closeMobile()">Seminarios</a>
   <a href="#blogs" onclick="closeMobile()">Blog</a>
   <a href="#programa-tecnico" onclick="closeMobile()">Programa Técnico</a>
+  <a href="#quiz" onclick="closeMobile()">Quiz</a>
   <a href="#faq" onclick="closeMobile()">FAQ</a>
   <a href="#contacto" onclick="closeMobile()">Contacto</a>
 </div>
@@ -4886,6 +4970,17 @@ footer {
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Quiz Kenpo -->
+<section id="quiz">
+  <div class="section-inner">
+    <div class="section-label">Entrena tu Kenpo</div>
+    <h2 class="section-title">Quiz <span>Kenpo</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Pon a prueba lo que sabes y aprende jugando: 10 preguntas con alternativas, según tu nivel. Después de cada respuesta te explicamos la correcta.</p>
+    <div class="quiz-card" id="quizApp" aria-live="polite"></div>
   </div>
 </section>
 
@@ -12277,6 +12372,172 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
 @media (min-width:768px){#politica-de-privacidad .pp-core{padding:46px 52px 38px}}
 @media (prefers-reduced-motion:reduce){#politica-de-privacidad[open]{animation:none}}
 </style>
+<script id="quiz-script">
+/* ── QUIZ KENPO ── Preguntas generadas desde PROGRAMA_TECNICO + banco de historia. Sin servidor: el mejor puntaje se guarda en localStorage. */
+(function () {
+  const app = document.getElementById('quizApp');
+  if (!app || typeof PROGRAMA_TECNICO === 'undefined') return;
+  const B = PROGRAMA_TECNICO, N = 10;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rnd = n => Math.floor(Math.random() * n);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const uniq = a => [...new Set(a)];
+  const label = b => b.tipo === 'negro' ? 'Cinturón Negro ' + b.grado.split(' ')[0] + ' Grado' : b.nombre;
+  const clean = s => s.replace(/\s*\((optativo|derecho e izquierdo)[^)]*\)/gi, '').trim();
+
+  /* Banco de historia y cultura (n: 1 = fácil, 2 = más específica). Datos tomados de las biografías y secciones del sitio. */
+  const HIST = [
+    { n: 1, q: '¿Quién fundó el American Kenpo Karate?', a: 'Ed Parker', w: ['Bruce Lee', 'James Mitose', 'Chuck Norris'], e: 'El Senior Grandmaster Edmund Kealoha Parker es el fundador del American Kenpo Karate, la base de nuestro sistema.' },
+    { n: 1, q: '¿En qué ciudad nació Ed Parker?', a: 'Honolulu, Hawaii', w: ['Los Ángeles, California', 'Tokio, Japón', 'Pasadena, California'], e: 'Ed Parker nació el 19 de marzo de 1931 en Honolulu, Hawaii.' },
+    { n: 1, q: '¿Cuántos grados tiene el Programa Técnico, de cinturón amarillo a cuarto grado de cinturón negro?', a: String(B.length), w: [B.length - 4, B.length - 2, B.length + 2].map(String), e: 'El programa tiene ' + B.length + ' grados, desde el cinturón amarillo (VIII grado) hasta el IV grado de cinturón negro.' },
+    { n: 1, q: 'Según Ed Parker, ¿cuáles son las únicas «armas» de quien practica Karate?', a: 'Las manos vacías', w: ['Un bastón', 'Las patadas', 'La velocidad'], e: 'Su frase: «Vengo hacia ti con las manos vacías, no tengo armas… el karate, las manos vacías».' },
+    { n: 1, q: '¿A qué federación está afiliada International Vidal Kenpo Studio?', a: 'Chinese Karate Federation (CKF)', w: ['World Karate Federation (WKF)', 'Federación Internacional de Judo', 'Kenpo Karate Association'], e: 'Somos una organización de Kenpo Karate afiliada a la Chinese Karate Federation, CKF.' },
+    { n: 1, q: '¿Qué famoso cantante se interesó por el Kenpo de Ed Parker?', a: 'Elvis Presley', w: ['Frank Sinatra', 'Johnny Cash', 'Bob Dylan'], e: 'Elvis Presley conoció a Parker tras una exhibición en el Beverly Wilshire Hotel y se interesó por su estilo; el escudo de Kenpo apareció en su guitarra.' },
+    { n: 1, q: '¿En qué año comenzó el Maestro Roberto Vidal su camino en las artes marciales?', a: '1976', w: ['1966', '1986', '1996'], e: 'Roberto Vidal comenzó su viaje en las artes marciales en 1976, junto a un familiar que tomaba clases de Kenpo Karate y Judo.' },
+    { n: 1, q: '¿Qué grado de cinturón negro tiene el Maestro Roberto Vidal?', a: '8th Degree Black Belt', w: ['3rd Degree Black Belt', '5th Degree Black Belt', '10th Degree Black Belt'], e: 'Roberto Vidal C. es 8th Degree Black Belt · Associate Master of the Arts.' },
+    { n: 1, q: '¿Cuál es el primer cinturón del Programa Técnico?', a: label(B[0]), w: [label(B[1]), label(B[3]), label(B[4])], e: 'El Programa Técnico parte con el ' + label(B[0]) + ' (' + B[0].grado + ').' },
+    { n: 1, q: '¿En qué país se encuentra la mayor parte de las escuelas de International Vidal Kenpo Studio que aparecen en este sitio?', a: 'Chile', w: ['Estados Unidos', 'Japón', 'Argentina'], e: 'International Vidal Kenpo Studio reúne más de 20 escuelas a lo largo de Chile.' },
+    { n: 2, q: '¿Quién fue el primer profesor de Kenpo de Ed Parker?', a: 'Frank Chow', w: ['Dan Inosanto', 'Terry Robinson', 'Roy Woodward'], e: 'A los 16 años conoció a Frank Chow en la iglesia; él lo presentó a William Chow, su gran maestro.' },
+    { n: 2, q: '¿A qué edad tuvo Ed Parker su primera experiencia con el Kenpo?', a: '16 años', w: ['10 años', '22 años', '30 años'], e: 'A los 16 años, en la iglesia, vio cómo Frank Chow había derrotado a un matón local y quiso aprender más.' },
+    { n: 2, q: '¿En qué ciudad abrió Ed Parker su propia escuela en septiembre de 1956?', a: 'Pasadena, California', w: ['Provo, Utah', 'Honolulu, Hawaii', 'Nueva York'], e: 'En septiembre de 1956 lo intentó por su cuenta y abrió una escuela en Pasadena, que todavía está abierta.' },
+    { n: 2, q: '¿En qué universidad estudió Ed Parker y abrió un club de Kenpo en el campus?', a: 'Brigham Young', w: ['Harvard', 'UCLA', 'Universidad de Hawaii'], e: 'Estudió en la Brigham Young University (Provo, Utah) y allí hizo su famosa demostración de Kenpo en diciembre de 1954.' },
+    { n: 2, q: '¿Qué evento creado por Ed Parker dio al mundo las primeras imágenes de Bruce Lee?', a: 'Los Campeonatos Internacionales de Karate (IKC)', w: ['Los Juegos Olímpicos', 'El Mundial de Kung Fu', 'Los Juegos Panamericanos'], e: 'Los medios del IKC difundieron las primeras imágenes de Bruce Lee, y por allí pasaron también Chuck Norris, Mike Stone y Joe Lewis.' },
+    { n: 2, q: '¿Qué cinturón negro de Ed Parker mantuvo una relación de por vida con Bruce Lee tras conocerse en los IKC?', a: 'Dan Inosanto', w: ['Chuck Norris', 'Mike Stone', 'Joe Lewis'], e: 'Fue en los IKC donde Dan Inosanto, cinturón negro de Parker, conoció a Bruce Lee.' },
+    { n: 2, q: '¿Qué personaje interpretó Bruce Lee en «The Green Hornet»?', a: 'Kato', w: ['Green Hornet', 'Robin', 'Zorro'], e: 'La película de la exhibición de Parker abrió una puerta a Lee, que fue Kato, el ayudante de Green Hornet.' },
+    { n: 2, q: '¿En qué serie de televisión empleó Robert Culp el Kenpo?', a: 'I Spy', w: ['La Pantera Rosa', 'I Love Lucy', 'Bonanza'], e: 'Robert Culp, alumno de Parker, usó el Kenpo en la serie «I Spy».' },
+    { n: 2, q: '¿Qué rey de Hawaii fue tatarabuelo de Ed Parker?', a: 'Kamehameha I', w: ['Kalākaua', 'Liliʻuokalani', 'Kamehameha III'], e: 'Su tatarabuelo fue el rey Kamehameha I, que reinó en Hawaii.' }
+  ];
+
+  const tecPool = max => { const o = []; B.forEach((b, bi) => { if (bi <= max && b.tecnicas.length >= 4) b.tecnicas.forEach(t => o.push({ en: t.en, es: t.es, n: t.n, bi })); }); return o; };
+  const cnt = (arr, f) => { const m = {}; arr.forEach(x => f(x).forEach(k => m[k] = (m[k] || 0) + 1)); return m; };
+  const esCount = cnt(B.flatMap(b => b.tecnicas), t => [t.es]);
+  const setCount = cnt(B, b => uniq(b.setForm.map(clean)));
+  const teoCount = cnt(B, b => uniq(b.teoria));
+  const teoOk = t => teoCount[t] === 1 && t.length >= 9 && !/^¿Qué (enseña|contiene)/.test(t) && !/^Nombre y/i.test(t);
+
+  const mk = (q, a, wrongs, e, tag) => {
+    const w = uniq(wrongs.filter(x => x !== a)).slice(0, 3); /* el orden de wrongs lo decide quien llama */
+    if (w.length < 3) return null;
+    const o = shuffle([a, ...w]);
+    return { q, o, a: o.indexOf(a), e, tag };
+  };
+  const beltWrongs = (correct, max) => {
+    const near = B.map((b, i) => ({ b, i })).filter(x => x.i !== correct && x.i <= Math.min(B.length - 1, max + 2));
+    const all = B.map((b, i) => ({ b, i })).filter(x => x.i !== correct);
+    return uniq(shuffle(near).concat(shuffle(all)).map(x => label(x.b)));
+  };
+  const G = {
+    tecEs(p, pool) { const w = pool.filter(t => t.es !== p.es).map(t => t.es);
+      return mk('¿Contra qué ataque o situación se aplica la técnica «' + p.en + '»?', p.es, shuffle(w), '«' + p.en + '» (técnica n.º ' + p.n + ' del ' + label(B[p.bi]) + ') se aplica contra: ' + p.es + '.', 'Técnicas'); },
+    esEn(p, pool) { if (esCount[p.es] !== 1) return null; const w = pool.filter(t => t.en !== p.en).map(t => t.en);
+      return mk('¿Qué técnica se usa para defenderse de: «' + p.es + '»?', p.en, shuffle(w), 'La técnica es «' + p.en + '», n.º ' + p.n + ' del ' + label(B[p.bi]) + '.', 'Técnicas'); },
+    grado(p, max) { return mk('¿En qué cinturón se aprende la técnica «' + p.en + '»?', label(B[p.bi]), beltWrongs(p.bi, max), '«' + p.en + '» (' + p.es + ') es la técnica n.º ' + p.n + ' del ' + label(B[p.bi]) + ' (' + B[p.bi].grado + ').', 'Programa Técnico'); },
+    sets(max) { const c = shuffle(B.map((b, i) => i).filter(i => i <= max && B[i].setForm.map(clean).some(s => setCount[s] === 1)));
+      if (!c.length) return null; const bi = c[0], b = B[bi];
+      const a = shuffle(b.setForm.map(clean).filter(s => setCount[s] === 1))[0];
+      const ws = r => B.flatMap((x, i) => !r(i) || i === bi ? [] : x.setForm.map(clean).filter(s => setCount[s] === 1 && !b.setForm.map(clean).includes(s)));
+      const w = shuffle(ws(i => i <= max + 2)).concat(shuffle(ws(i => i > max + 2)));
+      return mk('¿Cuál de estos sets o formas se estudia en el ' + label(b) + '?', a, w, 'En el ' + label(b) + ' se estudia: ' + b.setForm.join(', ') + '.', 'Sets y formas'); },
+    teoria(max) { const c = shuffle(B.map((b, i) => i).filter(i => i <= max && B[i].teoria.some(teoOk)));
+      if (!c.length) return null; const bi = c[0], t = shuffle(B[bi].teoria.filter(teoOk))[0];
+      return mk('¿En qué cinturón se estudia el tema de teoría «' + t + '»?', label(B[bi]), beltWrongs(bi, max), '«' + t + '» forma parte de la teoría del ' + label(B[bi]) + '.', 'Teoría'); },
+    cuenta() { const c = shuffle(B.filter(b => b.tecnicas.length >= 10))[0], n = c.tecnicas.length;
+      return mk('¿Cuántas técnicas se enseñan en el ' + label(c) + '?', String(n), shuffle([n - 4, n - 2, n + 2, n + 4, n - 6, n + 6].filter(x => x > 0).map(String)), 'El ' + label(c) + ' (' + c.grado + ') incluye ' + n + ' técnicas.', 'Programa Técnico'); },
+    orden() { const i = rnd(5), a = B[i], b = B[i + 1];
+      return mk('¿Qué cinturón sigue después del ' + label(a) + '?', label(b), beltWrongs(i + 1, i).filter(x => x !== label(a)), 'Después del ' + label(a) + ' (' + a.grado + ') viene el ' + label(b) + ' (' + b.grado + ').', 'Programa Técnico'); }
+  };
+  const histQ = (levelMax, used) => { const c = shuffle(HIST.filter(h => h.n <= levelMax && !used.has(h.q)))[0]; if (!c) return null; used.add(c.q);
+    return mk(c.q, c.a, shuffle(c.w), c.e, 'Historia y cultura'); };
+
+  function build(nivel) {
+    const used = new Set(), out = [];
+    const add = q => { if (q && !used.has(q.q)) { used.add(q.q); out.push(q); return true; } return false; };
+    if (nivel.tipo === 'visitante') {
+      let g = 0; while (out.length < 7 && g++ < 60) { const q = histQ(g < 30 ? 1 : 2, used); if (q) out.push(q); }
+      let k = 0; const gens = [G.orden, G.cuenta, G.orden, G.cuenta]; while (out.length < N && k < 40) add(gens[k++ % gens.length]());
+      let h = 0; while (out.length < N && h++ < 40) { const q = histQ(2, used); if (q) out.push(q); }
+    } else {
+      const max = nivel.max, pool = tecPool(max);
+      let fb = max; while (fb > 0 && B[fb].tecnicas.length < 4) fb--;
+      const focus = pool.filter(t => t.bi === fb), seen = new Set();
+      const tec = () => { const src = (Math.random() < .6 && focus.length) ? focus : pool; return shuffle(src).find(t => !seen.has(t.en)); };
+      const plan = ['tecEs', 'esEn', 'grado', 'tecEs', 'sets', 'grado', 'teoria', 'esEn', 'hist', 'tecEs'];
+      plan.forEach(kind => { let q = null, g = 0;
+        while (!q && g++ < 30) { const p = tec(); if (!p) break;
+          q = kind === 'tecEs' ? G.tecEs(p, pool) : kind === 'esEn' ? G.esEn(p, pool) : kind === 'grado' ? G.grado(p, max) : kind === 'sets' ? G.sets(max) : kind === 'teoria' ? G.teoria(max) : histQ(2, used);
+          if (q && kind !== 'hist' && used.has(q.q)) q = null; if (q && (kind === 'tecEs' || kind === 'esEn' || kind === 'grado')) seen.add(p.en); }
+        if (q) { used.add(q.q); out.push(q); } });
+      let g = 0; while (out.length < N && g++ < 60) { const p = tec(); if (!p) break; if (add(G.tecEs(p, pool))) seen.add(p.en); }
+      let h = 0; while (out.length < N && h++ < 30) { const q = histQ(2, used); if (q) out.push(q); }
+    }
+    return shuffle(out).slice(0, N);
+  }
+
+  const KEY = 'kc_quiz_v1';
+  const loadBest = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const saveBest = (k, v) => { try { const b = loadBest(); if (!(b[k] >= v)) { b[k] = v; localStorage.setItem(KEY, JSON.stringify(b)); return true; } } catch (e) {} return false; };
+
+  let S = { nivel: null, qs: [], i: 0, score: 0, streak: 0, best: 0, fails: [], done: false };
+  const nivelKey = n => n.tipo === 'visitante' ? 'visitante' : B[n.max].id;
+  const nivelTxt = n => n.tipo === 'visitante' ? 'Visitante' : 'Alumno · ' + label(B[n.max]);
+  const reveal = () => { const r = app.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .5) app.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+
+  function viewStart() {
+    app.innerHTML = '<h3 class="quiz-h">¿Quién eres?</h3><p class="quiz-sub">Elige tu nivel y te haremos preguntas acordes a lo que deberías saber.</p>' +
+      '<div class="quiz-choices"><button type="button" class="quiz-choice" data-q="visitante"><strong>Soy visitante</strong><span>Conozco poco o nada del Kenpo. Preguntas de historia, filosofía y cómo funciona el sistema de grados.</span></button>' +
+      '<button type="button" class="quiz-choice" data-q="alumno"><strong>Soy alumno</strong><span>Entreno Kenpo. Preguntas del Programa Técnico según tu cinturón: técnicas, sets, formas y teoría.</span></button></div>';
+  }
+  function viewBelts() {
+    app.innerHTML = '<button type="button" class="quiz-back" data-q="inicio">← Volver</button><h3 class="quiz-h">¿Cuál es tu cinturón?</h3><p class="quiz-sub">Te preguntaremos de tu grado y de los anteriores.</p><div class="quiz-belts">' +
+      B.map((b, i) => '<button type="button" class="quiz-belt" data-q="belt" data-i="' + i + '"><img src="' + esc(b.img) + '" alt="" loading="lazy" decoding="async" width="135" height="104"><b>' + esc(label(b)) + '</b><small>' + esc(b.grado) + '</small></button>').join('') + '</div>';
+  }
+  function start(nivel) {
+    S = { nivel, qs: build(nivel), i: 0, score: 0, streak: 0, best: 0, fails: [], done: false };
+    viewQ();
+  }
+  function viewQ() {
+    const q = S.qs[S.i], pct = Math.round(S.i / S.qs.length * 100);
+    app.innerHTML = '<div class="quiz-top"><span>' + esc(nivelTxt(S.nivel)) + '</span><span>Pregunta <b>' + (S.i + 1) + '</b> de ' + S.qs.length + ' · Puntos <b>' + S.score + '</b>' + (S.streak >= 2 ? ' · Racha <b>' + S.streak + '</b>' : '') + '</span></div>' +
+      '<div class="quiz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="quiz-tag">' + esc(q.tag) + '</div><p class="quiz-q">' + esc(q.q) + '</p>' +
+      '<div class="quiz-opts">' + q.o.map((t, k) => '<button type="button" class="quiz-opt" data-q="ans" data-k="' + k + '">' + esc(t) + '</button>').join('') + '</div><div id="quizFb"></div>';
+    reveal();
+  }
+  function answer(k) {
+    const q = S.qs[S.i]; if (q.done) return; q.done = true;
+    const ok = k === q.a; if (ok) { S.score++; S.streak++; } else { S.streak = 0; S.fails.push(q); }
+    app.querySelectorAll('.quiz-opt').forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add('is-ok'); else if (j === k) b.classList.add('is-bad'); else b.classList.add('is-dim'); });
+    const last = S.i === S.qs.length - 1;
+    document.getElementById('quizFb').innerHTML = '<div class="quiz-fb ' + (ok ? 'ok' : 'bad') + '"><strong>' + (ok ? '¡Correcto!' : 'Respuesta correcta: ' + esc(q.o[q.a])) + '</strong>' + esc(q.e) + '</div>' +
+      '<div class="quiz-actions"><button type="button" class="btn-primary quiz-next" data-q="next">' + (last ? 'Ver resultado' : 'Siguiente') + '</button></div>';
+    const nb = app.querySelector('.quiz-next'); if (nb) nb.focus({ preventScroll: true });
+  }
+  function result() {
+    const k = nivelKey(S.nivel), pct = S.score / S.qs.length, prev = loadBest()[k] || 0, nuevo = S.score > prev; saveBest(k, S.score);
+    const t = pct >= .9 ? '¡Cinturón negro del conocimiento!' : pct >= .7 ? '¡Gran nivel, sigue así!' : pct >= .5 ? 'Vas bien: a seguir entrenando' : 'Estás comenzando: repasa y vuelve a intentarlo';
+    const msg = 'Saqué ' + S.score + '/' + S.qs.length + ' en el Quiz Kenpo de KenpoChile.cl. ¿Me superas? https://kenpochile.cl/#quiz';
+    app.innerHTML = '<h3 class="quiz-h">' + esc(t) + '</h3><div class="quiz-score">' + S.score + ' / ' + S.qs.length + '</div>' +
+      '<div class="quiz-best">' + esc(nivelTxt(S.nivel)) + ' · ' + (nuevo && S.score > 0 ? 'Nuevo mejor puntaje' : 'Mejor puntaje: ' + Math.max(prev, S.score) + ' / ' + S.qs.length) + '</div>' +
+      '<div class="quiz-actions"><button type="button" class="btn-primary" data-q="again">Jugar de nuevo</button>' +
+      '<a class="btn-primary" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">Compartir por WhatsApp</a>' +
+      '<button type="button" class="quiz-link" data-q="inicio">Cambiar de nivel</button></div>' +
+      (S.fails.length ? '<div class="quiz-review"><h4>Para repasar</h4><ul>' + S.fails.map(q => '<li><b>' + esc(q.q) + '</b><br>' + esc(q.o[q.a]) + ' — ' + esc(q.e) + '</li>').join('') + '</ul></div>' : '');
+    reveal();
+  }
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b || !app.contains(b)) return;
+    const a = b.dataset.q;
+    if (a === 'visitante') start({ tipo: 'visitante' });
+    else if (a === 'alumno') viewBelts();
+    else if (a === 'belt') start({ tipo: 'alumno', max: +b.dataset.i });
+    else if (a === 'ans') answer(+b.dataset.k);
+    else if (a === 'next') { if (S.i >= S.qs.length - 1) result(); else { S.i++; viewQ(); } }
+    else if (a === 'again') start(S.nivel);
+    else if (a === 'inicio') { viewStart(); reveal(); }
+  });
+  viewStart();
+})();
+</script>
 <script id="pp-script">
 (function(){
   var dlg=document.getElementById('politica-de-privacidad'); if(!dlg) return;
