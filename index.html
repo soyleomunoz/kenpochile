@@ -132,6 +132,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .inst-visual-halo, .inst-visual.visible .inst-visual-halo { opacity: 1; transform: none; transition: none; }
   .inst-visual-img, .inst-visual.visible .inst-visual-img { opacity: 1; transform: none; filter: none; clip-path: none; }
 }
 
@@ -674,7 +675,18 @@ section { padding: 6rem 2rem; }
   justify-content: center;
   align-items: center;
 }
+.inst-visual-wrap { position: relative; width: 100%; max-width: 600px; margin: 0 auto; }
+/* Halo naranja (mismo del retrato del hero) solo en el borde derecho/inferior de los maestros:
+   capa pre-renderizada (img/lineaje-halo.png, con 60 px de margen por lado) detrás de la imagen. */
+.inst-visual-halo {
+  position: absolute; left: -6.6667%; top: -6%; width: 113.3333%; height: auto;
+  z-index: 0; pointer-events: none; opacity: 0; transform: scale(1.05);
+  transition: opacity 0.8s var(--ease-out) 0.3s, transform 0.4s ease;
+}
+.inst-visual.visible .inst-visual-halo { opacity: 1; transform: scale(1); }
+.inst-visual.visible .inst-visual-img:hover + .inst-visual-halo { transform: scale(1.015) translateY(-6px); }
 .inst-visual-img {
+  position: relative; z-index: 1;
   width: 100%;
   max-width: 600px;
   height: auto;
@@ -4323,7 +4335,10 @@ footer {
         </div>
       </div>
       <div class="inst-visual">
+       <div class="inst-visual-wrap">
         <img src="img/lineaje.png" alt="Línea de linaje del Kenpo, desde Edmund Parker hasta International Vidal Kenpo Studio" class="inst-visual-img" width="980" height="926" loading="lazy" decoding="async">
+        <img src="img/lineaje-halo.png" alt="" class="inst-visual-halo" width="1020" height="1120" loading="lazy" decoding="async" aria-hidden="true">
+       </div>
       </div>
     </div>
   </div>
