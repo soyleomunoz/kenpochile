@@ -395,7 +395,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   object-fit: contain;
   opacity: 0;
   transform: scale(0.97);
-  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+  transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
 }
 .hero-vidal-frame.is-active {
   opacity: 1;
@@ -4261,7 +4261,7 @@ footer {
       </div>
       <div class="hero-side-right">
         <div class="hero-vidal-rotator" id="heroVidalRotator" role="img" aria-label="Maestro Roberto Vidal C. practicando Kenpo Karate">
-          <img src="img/vidal/04.png" alt="" class="hero-vidal-frame" width="480" height="960" loading="eager" fetchpriority="high" aria-hidden="true">
+          <img src="img/vidal/04.png" alt="" class="hero-vidal-frame is-active" width="480" height="960" loading="eager" fetchpriority="high" aria-hidden="true">
           <img src="img/vidal/01.png" alt="" class="hero-vidal-frame" width="480" height="960" loading="eager" aria-hidden="true">
           <img src="img/vidal/02.png" alt="" class="hero-vidal-frame" width="480" height="960" loading="eager" aria-hidden="true">
           <img src="img/vidal/03.png" alt="" class="hero-vidal-frame" width="480" height="960" loading="eager" aria-hidden="true">
@@ -5348,9 +5348,10 @@ document.querySelectorAll('[data-count-to]').forEach(el => countObserver.observe
   if (frames.length < 2) return;
 
   // shuffle the display order fresh on every page load/refresh
+  // el primer cuadro (04.png, ya activo en el HTML) se muestra de inmediato; el resto va en orden aleatorio
   const order = [...frames.keys()];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+  for (let i = order.length - 1; i > 1; i--) {
+    const j = 1 + Math.floor(Math.random() * i);
     [order[i], order[j]] = [order[j], order[i]];
   }
 
@@ -5363,7 +5364,7 @@ document.querySelectorAll('[data-count-to]').forEach(el => countObserver.observe
     frames[order[pos]].classList.remove('is-active');
     pos = (pos + 1) % order.length;
     frames[order[pos]].classList.add('is-active');
-  }, 3000);
+  }, 4500);
 })();
 
 // ── NAVBAR ──
@@ -5397,13 +5398,14 @@ for (let i = 0; i < particleCount; i++) {
   const p = document.createElement('div');
   p.className = 'particle';
   const size = Math.random() * 6 + 2;
+  const dur = Math.random() * 15 + 8;
   const colors = ['rgba(228,87,46,0.6)','rgba(245,166,35,0.5)','rgba(249,115,22,0.4)','rgba(249,250,251,0.2)'];
   p.style.cssText = `
     width:${size}px;height:${size}px;
     background:${colors[Math.floor(Math.random()*colors.length)]};
     left:${Math.random()*100}%;
-    animation-duration:${Math.random()*9+5}s;
-    animation-delay:${Math.random()*6}s;
+    animation-duration:${dur}s;
+    animation-delay:-${(Math.random()*dur).toFixed(2)}s;
   `;
   container.appendChild(p);
 }
