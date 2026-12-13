@@ -439,7 +439,7 @@ const REDIR_LISTA = path.join(ROOT, 'tools', '.redirecciones-generadas.json');
 if (fs.existsSync(REDIR_LISTA)) {
   // Borra las carpetas generadas en la ejecución anterior (por si se quitó alguna del mapa).
   for (const r of JSON.parse(fs.readFileSync(REDIR_LISTA, 'utf8'))) {
-    const f = path.join(ROOT, r, 'index.html');
+    const f = /\.html?$/.test(r) ? path.join(ROOT, r) : path.join(ROOT, r, 'index.html');
     if (fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('data-redireccion-antigua')) fs.rmSync(f);
   }
 }
@@ -448,9 +448,11 @@ for (const [antigua, destino] of Object.entries(redirecciones)) {
   if (/^(blog|escuela|maestro|miembro|cinturon|seminario|og)\/[^/]+$/.test(antigua)) throw new Error(`Redirección pisa una página generada: ${antigua}`);
   const absoluto = destino.startsWith('/#') ? `${SITE}/${destino.slice(1)}` : `${SITE}${destino}`;
   const canonical = destino.startsWith('/#') ? `${SITE}/` : absoluto;
-  const dir = path.join(ROOT, antigua);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html>
+  // Las URLs antiguas que terminan en .html (sitio de antes del WordPress) se sirven como archivo;
+  // el resto, como carpeta con index.html.
+  const archivo = /\.html?$/.test(antigua) ? path.join(ROOT, antigua) : path.join(ROOT, antigua, 'index.html');
+  fs.mkdirSync(path.dirname(archivo), { recursive: true });
+  fs.writeFileSync(archivo, `<!DOCTYPE html>
 <html lang="es" data-redireccion-antigua>
 <head>
 <meta charset="UTF-8">
