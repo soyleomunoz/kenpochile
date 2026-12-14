@@ -2041,8 +2041,11 @@ button.escuela-icon:hover {
 .bn-cta-blog span { font-size: .9rem; color: var(--text-muted); }
 .bn-cta-blog button { font: inherit; font-weight: 700; font-size: .9rem; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 8px; background: var(--primary); color: #14100D; cursor: pointer; }
 @media (max-width: 760px) { .bn-caps { grid-template-columns: 1fr; } }
-/* Con «Bienestar» el menú de escritorio suma un ítem: entre 901 y 1280 px se ajusta el espaciado para que siga cabiendo en una línea. */
-@media (min-width: 901px) and (max-width: 1280px) { .nav-links a { padding: .4rem .5rem; letter-spacing: .06em; } }
+/* Con «Bienestar» el menú de escritorio suma un ítem: entre 1101 y 1280 px se ajusta el espaciado para que quepa en una línea,
+   y bajo 1100 px se usa el menú desplegable (antes, entre 900 y 1100 px los ítems se partían o salían de la pantalla). */
+.nav-links a { white-space: nowrap; }
+@media (min-width: 1101px) and (max-width: 1280px) { .nav-links a { padding: .4rem .5rem; letter-spacing: .06em; } }
+@media (max-width: 1100px) { .nav-links { display: none; } .hamburger { display: flex; } }
 .quiz-h { font-family: 'Cinzel', serif; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; color: var(--text-main); margin: 0 0 .5rem; text-align: center; }
 .quiz-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-muted); text-align: center; margin: 0 0 1.6rem; }
 .quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
