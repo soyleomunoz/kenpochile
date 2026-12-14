@@ -303,7 +303,7 @@ footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.95rem;padding:2
   </article>
   ${galeria ? `<section class="galeria" aria-label="Galería"><h2>Galería</h2><div>${galeria}</div></section>` : ''}
   <section class="box" aria-label="Encuentra tu escuela"><h2>¿Quieres entrenar Kenpo?</h2><p>Hay escuelas de la federación a lo largo de Chile. Encuentra la más cercana y agenda tu clase.</p><a class="btn" href="/#escuelas">Ver escuelas</a></section>
-  ${anuncioGestix(p.titulo)}
+  ${cats.includes('Bienestar') ? '<section class="box" aria-label="Cápsulas de Bienestar"><h2>Cápsulas de Bienestar</h2><p>Responde 5 preguntas y recibe consejos de entrenamiento, hábitos y descanso para tu práctica de kenpo. Gratis, sin registro y tus respuestas no se guardan.</p><a class="btn" href="/#bienestar">Descubrir mis cápsulas</a></section>\n  ' : ''}${anuncioGestix(p.titulo)}
   ${relacionados.length ? `<section class="more" aria-label="Más artículos"><h2>Más de ${esc(cats[0])}</h2><ul>${relacionados.map(x => `<li><a href="/blog/${x.id}/">${esc(x.titulo)}</a></li>`).join('')}</ul></section>` : ''}
   <p><a href="/#blogs">← Volver al blog</a></p>
 </main>
@@ -485,6 +485,7 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), [
   '> KenpoChile.cl es el sitio de la federación de Kenpo Karate del International Vidal Kenpo Studio (IVKS) en Chile, dirigida por el maestro Roberto Vidal. Reúne las escuelas afiliadas a lo largo de Chile (y Argentina) con su director, horarios y contacto, el programa técnico por cinturón, la historia de los maestros, los seminarios internacionales y las noticias y actividades de cada escuela.', '',
   '## Páginas principales', '',
   `- [Inicio](${SITE}/): escuelas, members, maestros, seminarios, blog, programa técnico, preguntas frecuentes y contacto`,
+  `- [Cápsulas de Bienestar](${SITE}/#bienestar): 5 preguntas y consejos generales de entrenamiento, hábitos y descanso para quienes practican kenpo; las respuestas no se guardan`,
   ...leerDatos('ESCUELAS').map(e => `- [${e.nombre}](${SITE}/escuela/${e.id}/): escuela dirigida por ${e.director}${e.comuna || e.lugar ? `, ${e.lugar || e.comuna}` : ''}`),
   '', '## Blog', '',
   ...porFecha.map(p => `- [${p.titulo}](${SITE}/blog/${p.id}/): ${recortar(textoPlano(p.excerpt) || textoPlano(p.contenido), 220)}`),

@@ -5,6 +5,7 @@
 ## Páginas principales
 
 - [Inicio](https://kenpochile.cl/): escuelas, members, maestros, seminarios, blog, programa técnico, preguntas frecuentes y contacto
+- [Cápsulas de Bienestar](https://kenpochile.cl/#bienestar): 5 preguntas y consejos generales de entrenamiento, hábitos y descanso para quienes practican kenpo; las respuestas no se guardan
 - [Kenpo Karate Orellana](https://kenpochile.cl/escuela/orellana/): escuela dirigida por Felipe Orellana, Vicuña, Provincia de Elqui
 - [Kenpo Karate Orellana](https://kenpochile.cl/escuela/orellana-santiago/): escuela dirigida por Felipe Orellana, La Cisterna
 - [Escuela Kenpo Karate Illapel](https://kenpochile.cl/escuela/illapel/): escuela dirigida por Alejandro Luna, Illapel, Provincia de Choapa

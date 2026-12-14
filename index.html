@@ -2004,6 +2004,45 @@ button.escuela-icon:hover {
 .kg-brand span { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 @media (max-width: 760px) { .kg-promo { grid-template-columns: 1fr; padding: 1.5rem 1.3rem; } .kg-modal-scroll { padding: 1.4rem 1.1rem 1.6rem; } }
 @media (prefers-reduced-motion: reduce) { .kg-modal, .kg-modal-content { transition: none; } }
+/* ── CÁPSULAS DE BIENESTAR ── Mini app sin servidor: las respuestas viven solo en la pantalla, no se guardan ni se envían. */
+#bienestar {
+  background:
+    radial-gradient(ellipse 65% 55% at 6% 10%, rgba(245,166,35,0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 96% 92%, rgba(228,87,46,0.22) 0%, transparent 55%),
+    linear-gradient(200deg,#14100D 0%,#1C130C 55%,#14100D 100%);
+}
+.bn-h { font-family: 'Cinzel', serif; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; color: var(--text-main); margin: 0 0 .6rem; }
+.bn-p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.45; color: var(--text-muted); margin: 0 0 1rem; }
+.bn-points { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: .45rem; font-size: .95rem; color: var(--text-main); }
+.bn-points li { padding-left: 1.2rem; position: relative; }
+.bn-points li::before { content: ''; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--secondary); }
+.bn-aviso { background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.5); border-radius: 10px; padding: .8rem 1rem; font-size: .92rem; line-height: 1.5; color: var(--text-main); margin: 0 0 1.2rem; }
+.bn-kid { color: var(--accent); font-size: .95rem; margin: -.6rem 0 1rem; }
+.bn-opts { display: grid; gap: .7rem; }
+.bn-opt { text-align: left; min-height: 50px; padding: .7rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: rgba(20,16,13,0.6); color: var(--text-main); font: inherit; font-size: 1rem; cursor: pointer; transition: border-color .2s, transform .2s var(--ease-out); }
+.bn-opt:hover, .bn-opt:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.bn-opt.is-on { border-color: var(--accent); background: rgba(245,166,35,0.16); }
+.bn-sum { font-size: .92rem; color: var(--text-muted); margin: 0 0 1rem; }
+.bn-caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+.bn-cap { background: rgba(20,16,13,0.6); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.bn-tag { align-self: flex-start; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .06em; padding: .1rem .7rem; border-radius: 99px; color: #14100D; }
+.bn-cap h4 { margin: 0; font-family: 'Cinzel', serif; font-size: 1.05rem; line-height: 1.3; color: var(--text-main); }
+.bn-cap ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; font-size: .92rem; line-height: 1.45; color: var(--text-main); }
+.bn-cap li { padding-left: 1rem; position: relative; }
+.bn-cap li::before { content: ''; position: absolute; left: 0; top: .55em; width: .4rem; height: .4rem; border-radius: 50%; background: var(--secondary); }
+.bn-cap p { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; line-height: 1.35; color: var(--text-muted); }
+.bn-cap a { font-size: .88rem; font-weight: 700; color: var(--accent); text-decoration: none; margin-top: auto; }
+.bn-cap a:hover { text-decoration: underline; }
+.bn-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: center; }
+.bn-actions .btn-primary, .bn-actions .btn-outline { min-height: 46px; }
+.bn-privacy { text-align: center; font-size: .82rem; color: var(--text-muted); margin: 1rem 0 0; }
+.bn-cta-blog { margin: 1.6rem 0 0; padding: 1rem 1.2rem; border: 1px solid rgba(245,166,35,0.5); border-radius: 12px; background: rgba(245,166,35,0.08); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
+.bn-cta-blog strong { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--text-main); display: block; }
+.bn-cta-blog span { font-size: .9rem; color: var(--text-muted); }
+.bn-cta-blog button { font: inherit; font-weight: 700; font-size: .9rem; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 8px; background: var(--primary); color: #14100D; cursor: pointer; }
+@media (max-width: 760px) { .bn-caps { grid-template-columns: 1fr; } }
+/* Con «Bienestar» el menú de escritorio suma un ítem: entre 901 y 1280 px se ajusta el espaciado para que siga cabiendo en una línea. */
+@media (min-width: 901px) and (max-width: 1280px) { .nav-links a { padding: .4rem .5rem; letter-spacing: .06em; } }
 .quiz-h { font-family: 'Cinzel', serif; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; color: var(--text-main); margin: 0 0 .5rem; text-align: center; }
 .quiz-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-muted); text-align: center; margin: 0 0 1.6rem; }
 .quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -4304,6 +4343,7 @@ footer {
     <li><a href="#blogs">Blog</a></li>
     <li><a href="#programa-tecnico">Programa Técnico</a></li>
     <li><a href="#kenpogame">KenpoGame</a></li>
+    <li><a href="#bienestar">Bienestar</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contacto" class="nav-cta">Inscríbete</a></li>
   </ul>
@@ -4328,6 +4368,7 @@ footer {
   <a href="#blogs" onclick="closeMobile()">Blog</a>
   <a href="#programa-tecnico" onclick="closeMobile()">Programa Técnico</a>
   <a href="#kenpogame" onclick="closeMobile()">KenpoGame</a>
+  <a href="#bienestar" onclick="closeMobile()">Bienestar</a>
   <a href="#faq" onclick="closeMobile()">FAQ</a>
   <a href="#contacto" onclick="closeMobile()">Contacto</a>
 </div>
@@ -5012,6 +5053,34 @@ footer {
     <div class="kg-modal-scroll" id="kgScroll">
       <div class="kg-brand" id="kgTitle">Kenpo<span>Game</span></div>
       <div id="quizApp" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Cápsulas de Bienestar (mini app sin servidor; abre en ventana emergente, igual que KenpoGame) -->
+<section id="bienestar">
+  <div class="section-inner">
+    <div class="section-label">Cuida tu cuerpo, entrena mejor</div>
+    <h2 class="section-title">Cápsulas de <span>Bienestar</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Responde 5 preguntas rápidas y recibe consejos prácticos de entrenamiento, hábitos y descanso pensados para quienes practican kenpo y artes marciales.</p>
+    <div class="kg-promo">
+      <ul>
+        <li>Una rutina corta para hacer en casa, según tu nivel</li>
+        <li>Hábitos simples de hidratación y alimentación antes y después de clase</li>
+        <li>Descanso, respiración y foco para tus exámenes de grado</li>
+        <li>Versión especial para niñas y niños, para hacer con su apoderado</li>
+      </ul>
+      <div class="kg-promo-cta"><button type="button" class="btn-primary" data-bn-open>Descubrir mis cápsulas</button><small>Gratis · sin registro · tus respuestas no se guardan</small></div>
+    </div>
+  </div>
+</section>
+<div id="bienestarModal" class="kg-modal" role="dialog" aria-modal="true" aria-labelledby="bnTitle">
+  <div class="kg-modal-content">
+    <button type="button" class="lightbox-close" data-bn-close aria-label="Cerrar"><svg class="icon"><use href="#icon-x"/></svg></button>
+    <div class="kg-modal-scroll" id="bnScroll">
+      <div class="kg-brand" id="bnTitle">Cápsulas de <span>Bienestar</span></div>
+      <div id="bienestarApp" aria-live="polite"></div>
     </div>
   </div>
 </div>
@@ -8032,6 +8101,9 @@ function openBlogModal(id) {
       : '')
     + post.contenido
     + ((post.galeria || []).length ? '<div id="blogModalGaleria"></div>' : '')
+    + ((post.cats || [post.cat]).includes('Bienestar')
+      ? '<div class="bn-cta-blog"><div><strong>Cápsulas de Bienestar</strong><span>Responde 5 preguntas y recibe consejos para tu entrenamiento.</span></div><button type="button" data-bn-open>Descubrir mis cápsulas</button></div>'
+      : '')
     + gestixAnuncioHTML(post.titulo);
   article.querySelectorAll('.blog-afiches img').forEach((im, i) => {
     im.addEventListener('click', () => openImgViewer(afiches, i));
@@ -12676,6 +12748,175 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
   document.querySelectorAll('[data-kg-open]').forEach(b => b.addEventListener('click', () => openKG(b)));
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-kg-close]')) closeKG(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKG(); });
+})();
+</script>
+<script id="bienestar-script">
+/* Cápsulas de Bienestar: 5 preguntas → consejos generales de entrenamiento, hábitos y descanso.
+   Todo ocurre en el navegador: las respuestas no se guardan (ni localStorage) ni se envían.
+   Sin preguntas de peso ni contextura; menores de 12 reciben una versión para hacer con su apoderado,
+   y de 12 a 17 no reciben consejos de peso. Deep link: https://kenpochile.cl/#bienestar abre la ventana. */
+(function () {
+  const app = document.getElementById('bienestarApp');
+  const modal = document.getElementById('bienestarModal');
+  if (!app || !modal) return;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const QS = [
+    { k: 'edad', tag: 'Tú', text: '¿Qué edad tienes?', o: [['nino', 'Menos de 12 años'], ['teen', '12 a 17 años'], ['adulto', '18 a 39 años'], ['medio', '40 a 59 años'], ['mayor', '60 años o más']] },
+    { k: 'kenpo', tag: 'Kenpo', text: '¿Cómo es tu relación con el kenpo?', o: [['none', 'Todavía no entreno'], ['nuevo', 'Entreno hace menos de un año'], ['avanzado', 'Entreno hace más de un año'], ['instructor', 'Soy instructor o instructora']] },
+    { k: 'dias', tag: 'Actividad', text: '¿Cuántos días a la semana te mueves? Clase, gimnasio, caminar o bici.', o: [['bajo', '0 o 1 día'], ['medio', '2 o 3 días'], ['alto', '4 días o más']] },
+    { k: 'meta', tag: 'Objetivo', text: '¿Qué te gustaría lograr?', o: [['energia', 'Más energía en clase'], ['flex', 'Más flexibilidad'], ['fuerza', 'Más fuerza y resistencia'], ['peso', 'Bajar de peso y sentirme más liviano'], ['descanso', 'Dormir y recuperarme mejor'], ['examen', 'Prepararme para un examen o torneo']] },
+    { k: 'mol', tag: 'Cuidado', text: '¿Tienes alguna molestia o lesión?', o: [['ninguna', 'Ninguna'], ['rodillas', 'Rodillas'], ['espalda', 'Espalda'], ['hombros', 'Hombros o muñecas'], ['condicion', 'Otra lesión o una condición de salud']] }
+  ];
+  const label = (k, v) => { const q = QS.find(x => x.k === k); const o = q && q.o.find(x => x[0] === v); return o ? o[1] : ''; };
+  const C1 = '#F97316', C2 = '#E4572E', C3 = '#F5A623', C4 = '#D9C4B4';
+  const kidCaps = () => [
+    { tag: 'Movimiento', c: C1, title: 'Juega a moverte', items: ['Salta la cuerda o juega a la pinta con tu familia.', 'Practica tu guardia frente al espejo: 3 veces de 10 segundos.', 'Elige un día para salir en bici o caminar al parque.'], why: 'A tu edad, el mejor entrenamiento es jugar y moverte todos los días.', blog: 'kenpo-kids', link: 'Kenpo Kids en el blog' },
+    { tag: 'Hidratación', c: C3, title: 'Tu botella va en la mochila', items: ['Lleva agua a cada clase y toma en las pausas.', 'Prefiere agua en vez de jugos o bebidas.', 'Antes de clase, una colación liviana, como una fruta.'], why: 'Con agua en el cuerpo te concentras y aprendes mejor.', blog: 'hidratacion', link: '11 factores por los que debes hidratarte' },
+    { tag: 'Descanso', c: C4, title: 'Dormir también es entrenar', items: ['Acuéstate a la misma hora, también el fin de semana.', 'Apaga las pantallas un rato antes de dormir.', 'Si te cuesta dormir, cuéntaselo a tu familia.'], why: 'Mientras duermes, tu cuerpo crece y guarda lo que aprendiste en clase.', blog: 'el-descanso-tambien-entrena', link: 'El descanso también entrena' },
+    { tag: 'Mente', c: C2, title: 'La respiración del dragón', items: ['Inhala por la nariz contando hasta 4.', 'Bota el aire lento por la boca contando hasta 4.', 'Repítelo 3 veces antes de tu forma o tu examen.'], why: 'Respirar lento te ayuda a calmar los nervios y a estar atento.', blog: 'etiqueta-en-el-dojo', link: 'Etiqueta en el dojo' }
+  ];
+  function adultCaps(a) {
+    const caps = [];
+    const suave = a.kenpo === 'none' || a.dias === 'bajo' || a.edad === 'mayor';
+    if (a.meta === 'flex' || a.meta === 'descanso') {
+      caps.push({ tag: 'Movilidad', c: C1, title: 'Movilidad de 10 minutos', items: ['Círculos de cadera, 10 por lado.', 'Gato y vaca en cuatro apoyos, 10 veces.', 'Mariposa sentado, 30 segundos.', 'Estiramiento de isquiotibiales con toalla, 30 segundos por pierna.', 'Hazla en la noche, sin rebotes y sin llegar al dolor.'], why: 'Caderas y piernas sueltas te dan patadas más altas y seguras.', blog: 'elongacion', link: 'La importancia de la elongación' });
+    } else {
+      caps.push({ tag: 'Entrenamiento', c: C1, title: 'Rutina en casa de 15 minutos', items: [
+        a.mol === 'rodillas' ? '12 puentes de glúteo, acostado de espalda.' : '10 sentadillas, bajando lento.',
+        a.mol === 'hombros' ? '10 empujes contra la pared.' : '8 flexiones de brazos, de rodillas si cuesta.',
+        a.mol === 'espalda' ? '8 «bicho muerto» por lado, con la espalda pegada al suelo.' : '20 segundos de plancha.',
+        a.mol === 'rodillas' ? '30 segundos de guardia con golpes al aire.' : '30 segundos de saltos suaves en guardia.',
+        'Haz ' + (suave ? '2 vueltas' : '3 vueltas') + ', con 1 minuto de pausa entre cada una.'
+      ], why: 'Hazla los días que no tienes clase. Suma fuerza y resistencia para tus técnicas.', blog: 'rutina-principiantes', link: 'Rutina de 10 ejercicios para principiantes' });
+    }
+    if (a.kenpo === 'none') {
+      caps.push({ tag: 'Primera clase', c: C2, title: 'Tu clase de prueba', items: ['Ve con ropa cómoda y tu botella de agua.', 'Llega 10 minutos antes para conocer al instructor.', 'Cuéntale si tienes alguna lesión o molestia.'], why: 'Todas las escuelas de la federación ofrecen una clase de prueba gratuita.', href: '#escuelas', link: 'Encuentra tu escuela' });
+    } else {
+      caps.push({ tag: 'Calentamiento', c: C2, title: 'Calienta 8 minutos antes de clase', items: ['Trote suave en el lugar y movilidad de tobillos, rodillas y cadera.', 'Círculos de hombros y muñecas.', 'Patadas suaves y lentas antes de las rápidas.'], why: 'Un cuerpo caliente responde más rápido y se lesiona menos.', blog: 'calentamiento-antes-de-entrenar', link: 'Calentar antes de entrenar' });
+    }
+    if (a.meta === 'peso' && a.edad !== 'teen') {
+      caps.push({ tag: 'Hábitos', c: C3, title: 'Hábitos para sentirte más liviano', items: ['Suma movimiento los días sin clase: caminar o subir escaleras.', 'Llena la mitad del plato con verduras.', 'Cambia bebidas y jugos por agua.', 'No entrenes con el estómago vacío: come algo liviano antes.'], why: 'Si quieres un plan personal para bajar de peso, lo indicado es un nutricionista.', blog: 'cuerpo-saludable', link: 'Claves para un cuerpo saludable y activo' });
+    } else {
+      caps.push({ tag: 'Energía', c: C3, title: 'Energía para tu clase', items: ['Toma agua durante el día, no solo en clase.', 'Come algo liviano 1 a 2 horas antes, como pan, avena o fruta.', 'Después de entrenar, una comida con carbohidratos y proteínas.', 'Lleva tu botella y toma sorbos en las pausas.'], why: a.edad === 'teen' && a.meta === 'peso' ? 'A tu edad el cuerpo está creciendo: para temas de peso, conversa con tu familia y un profesional de salud.' : 'Llegar con energía e hidratado se nota en cada técnica.', blog: 'que-comer-antes-y-despues-de-entrenar', link: 'Qué comer antes y después de entrenar' });
+    }
+    if (a.meta === 'examen') {
+      caps.push({ tag: 'Mente', c: C4, title: 'Foco para tu examen de grado', items: ['Repasa tus formas por partes, no siempre completas.', 'Antes de empezar: inhala 4 tiempos, bota el aire 4 tiempos, 3 veces.', 'Duerme bien la noche anterior y llega con tiempo.'], why: 'La calma también se entrena, igual que la técnica.', blog: 'que-es-un-kata', link: 'Qué es un kata' });
+    } else {
+      caps.push({ tag: 'Descanso', c: C4, title: 'El descanso también entrena', items: ['Acuéstate y levántate a una hora parecida.', 'Deja el celular un rato antes de dormir.', 'Si un dolor dura más de 2 o 3 días, para y consulta.'], why: 'En el descanso tu cuerpo se recupera y fija lo que aprendiste.', blog: 'el-descanso-tambien-entrena', link: 'El descanso también entrena' });
+    }
+    return caps;
+  }
+  let S = { step: 'intro', qi: 0, ans: {} };
+  const top = () => { const sc = document.getElementById('bnScroll'); if (sc) sc.scrollTop = 0; };
+  function viewIntro() {
+    app.innerHTML = `<h3 class="bn-h">Consejos de bienestar para tu entrenamiento</h3>
+      <p class="bn-p">Responde 5 preguntas y recibe cápsulas de entrenamiento, hábitos y descanso pensadas para quienes practican kenpo.</p>
+      <ul class="bn-points"><li>Toma menos de un minuto</li><li>Tus respuestas no se guardan ni se envían</li><li>Menores de 12: responde con tu apoderado</li></ul>
+      <div class="bn-aviso"><strong>Orientación general.</strong> Estas cápsulas no reemplazan a un médico, nutricionista o kinesiólogo. Si tienes una lesión o condición de salud, consulta antes de entrenar.</div>
+      <div class="bn-actions"><button type="button" class="btn-primary" data-bn="start">Empezar</button></div>`;
+    top();
+  }
+  function viewQ() {
+    const q = QS[S.qi];
+    app.innerHTML = `<div class="quiz-top"><span>Pregunta ${S.qi + 1} de ${QS.length}</span><span class="quiz-tag">${esc(q.tag)}</span></div>
+      <div class="quiz-bar"><i style="width:${(S.qi + 1) / QS.length * 100}%"></i></div>
+      <h3 class="bn-h">${esc(q.text)}</h3>
+      ${S.ans.edad === 'nino' && S.qi > 0 ? '<p class="bn-kid">Responde junto a tu mamá, papá o apoderado.</p>' : ''}
+      <div class="bn-opts">${q.o.map(([v, l]) => `<button type="button" class="bn-opt${S.ans[q.k] === v ? ' is-on' : ''}" data-bn="pick" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>
+      <div style="margin-top:1rem"><button type="button" class="quiz-back" data-bn="back">← Volver</button></div>`;
+    top();
+    const first = app.querySelector('.bn-opt'); if (first && modal.classList.contains('open')) first.focus({ preventScroll: true });
+  }
+  function caps() { return S.ans.edad === 'nino' ? kidCaps() : adultCaps(S.ans); }
+  function viewRes() {
+    const a = S.ans, kid = a.edad === 'nino';
+    let warn = 'Orientación general: no reemplaza a un médico, nutricionista o kinesiólogo.';
+    if (kid) warn = 'Para el apoderado: son consejos generales. Ante dudas de salud, alimentación o crecimiento, consulta con su pediatra.';
+    else if (a.mol === 'condicion') warn = 'Antes de empezar: como tienes una lesión o condición de salud, consulta con tu médico o kinesiólogo y cuéntaselo a tu instructor.';
+    else if (a.mol && a.mol !== 'ninguna') warn = 'Adaptamos la rutina por tu molestia de ' + label('mol', a.mol).toLowerCase() + '. Si duele al hacerla, detente y consulta a un profesional.';
+    else if (a.edad === 'teen') warn = 'Si tienes menos de 18, muéstrale estas cápsulas a tu apoderado. Son orientación general, no reemplazan a un profesional de salud.';
+    const summary = [label('edad', a.edad), label('kenpo', a.kenpo), label('meta', a.meta)].filter(Boolean).join(' · ');
+    const cs = caps();
+    app.innerHTML = `<h3 class="bn-h">${kid ? 'Tus cápsulas de kenpo' : 'Tus cápsulas de bienestar'}</h3>
+      <p class="bn-sum">${esc(summary)}</p>
+      <div class="bn-aviso">${esc(warn)}</div>
+      <div class="bn-caps">${cs.map(c => `<article class="bn-cap">
+        <span class="bn-tag" style="background:${c.c}">${esc(c.tag)}</span>
+        <h4>${esc(c.title)}</h4>
+        <ul>${c.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p>${esc(c.why)}</p>
+        ${c.blog ? `<a href="#blog=${esc(c.blog)}" data-bn="blog" data-id="${esc(c.blog)}">${esc(c.link)} →</a>` : `<a href="${esc(c.href)}" data-bn="go">${esc(c.link)} →</a>`}
+      </article>`).join('')}</div>
+      <div class="bn-actions">
+        ${a.kenpo === 'none' ? '<a class="btn-primary" href="#contacto" data-bn="go">Agendar clase de prueba</a>' : '<a class="btn-primary" href="#blogs" data-bn="bienestar-blog">Ver más artículos de Bienestar</a>'}
+        <button type="button" class="btn-outline" data-bn="share">Compartir por WhatsApp</button>
+        <button type="button" class="quiz-back" data-bn="restart">Volver a empezar</button>
+      </div>
+      <p class="bn-privacy">Tus respuestas se usan solo en tu pantalla y se borran al cerrar esta ventana.</p>`;
+    top();
+  }
+  function render() { if (S.step === 'intro') viewIntro(); else if (S.step === 'q') viewQ(); else viewRes(); }
+  function compartir() {
+    const titulos = caps().map(c => '• ' + c.title).join('\n');
+    const txt = 'Mis cápsulas de bienestar de KenpoChile:\n' + titulos + '\n\nDescubre las tuyas en https://kenpochile.cl/#bienestar';
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  }
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-bn]'); if (!b) return;
+    const a = b.dataset.bn;
+    if (a === 'start') { S = { step: 'q', qi: 0, ans: {} }; render(); }
+    else if (a === 'pick') {
+      S.ans[QS[S.qi].k] = b.dataset.v;
+      if (S.qi < QS.length - 1) { S.qi++; render(); } else { S.step = 'res'; render(); }
+    }
+    else if (a === 'back') { if (S.qi > 0) { S.qi--; } else { S.step = 'intro'; } render(); }
+    else if (a === 'restart') { S = { step: 'intro', qi: 0, ans: {} }; render(); }
+    else if (a === 'share') compartir();
+    else if (a === 'go') { closeBN(true); } /* deja que el ancla haga su scroll normal */
+    else if (a === 'blog') {
+      e.preventDefault(); closeBN(true);
+      if (typeof openBlogModal === 'function') { document.getElementById('blogs').scrollIntoView({ behavior: 'smooth', block: 'start' }); openBlogModal(b.dataset.id); }
+    }
+    else if (a === 'bienestar-blog') {
+      e.preventDefault(); closeBN(true);
+      const tab = document.querySelector('.blog-tab[data-tab="tab-bienestar"]');
+      if (tab) tab.click();
+      document.getElementById('blogs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  /* Ventana: abrir/cerrar (botón, cruz, clic fuera y Esc), igual que KenpoGame. Al cerrar se borran las respuestas. */
+  let trigger = null;
+  function openBN(t) {
+    if (modal.classList.contains('open')) return;
+    trigger = t || document.activeElement;
+    S = { step: 'intro', qi: 0, ans: {} }; render();
+    modal.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('is-open')));
+    modal.querySelector('[data-bn-close]').focus({ preventScroll: true });
+  }
+  function closeBN(sinFoco) {
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('is-open'); document.documentElement.style.overflow = '';
+    setTimeout(() => modal.classList.remove('open'), 220);
+    if (!sinFoco && trigger && trigger.focus) trigger.focus({ preventScroll: true });
+    trigger = null; S = { step: 'intro', qi: 0, ans: {} };
+    if (location.hash === '#bienestar') history.replaceState(null, '', location.pathname + location.search);
+  }
+  window.abrirBienestar = openBN;
+  /* Delegado: sirve también para el botón que aparece dentro de los artículos de Bienestar del blog. */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-bn-open]'); if (!b) return;
+    e.preventDefault();
+    if (typeof closeBlogModal === 'function' && document.getElementById('blogModal')?.classList.contains('open')) closeBlogModal();
+    openBN(b);
+  });
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-bn-close]')) closeBN(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBN(); });
+  /* Enlace directo kenpochile.cl/#bienestar (desde WhatsApp o las páginas del blog): abre la ventana al cargar. El menú solo hace scroll. */
+  const porHash = () => { if (location.hash === '#bienestar') { document.getElementById('bienestar').scrollIntoView({ block: 'start' }); openBN(null); } };
+  if (document.readyState === 'complete') porHash(); else window.addEventListener('load', porHash);
+  render();
 })();
 </script>
 <script id="pp-script">
