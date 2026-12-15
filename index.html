@@ -6578,6 +6578,40 @@ function switchTabById(id) {
 // el artículo WordPress de origen; las entradas nuevas ya no lo llevan.
 const BLOG_POSTS = [
   {
+    id: 'encuentro-cierre-ivks-2026', cat: 'Noticias', fecha: '2026-12-12', escuelas: ['lorca'],
+    titulo: 'Encuentro de cierre 2026 del International Vidal Kenpo Studio: una mañana de Kenpo, amistad y graduación en Maipú',
+    img: 'img/blog/encuentro-cierre-ivks-2026/portada.webp',
+    imgFull: 'img/blog/encuentro-cierre-ivks-2026/portada.webp',
+    excerpt: 'El maestro Roberto Vidal citó a sus cinturones negros y a todas sus escuelas a cerrar el año entrenando juntos en el Gimnasio Municipal Villa Los Héroes de Maipú: clase general, clase especial para avanzados y cinturones negros, homenajes y la graduación de alumnos.',
+    afiches: ['img/blog/encuentro-cierre-ivks-2026/afiche-1.webp', 'img/blog/encuentro-cierre-ivks-2026/afiche-2.webp'],
+    galeria: Array.from({ length: 20 }, (_, i) => `img/blog/encuentro-cierre-ivks-2026/foto-${String(i + 1).padStart(2, '0')}.webp`),
+    contenido: `
+      <p>El <strong>sábado 12 de diciembre</strong>, entre las 10:00 y las 12:30 horas, el <strong>Gimnasio Municipal Villa Los Héroes</strong> (Héctor Fuenzalida 2400, Maipú) se llenó de uniformes negros y blancos para el <strong>encuentro de cierre del año 2026 del International Vidal Kenpo Studio</strong>.</p>
+      <p>La invitación del maestro <button type="button" class="blog-link-inline" onclick="closeBlogModal(); openInstructorPorNombre('Roberto Vidal C.')">Roberto Vidal C.</button>, 8th Degree Black Belt, director de las escuelas IVKS y representante para Sudamérica de la Chinese Karate Federation, fue clara: reunir a <strong>todos sus cinturones negros y a sus escuelas</strong> en una actividad <strong>gratuita</strong>, pensada para <strong>compartir Kenpo y conocernos</strong>. Y así fue: alumnos de distintas escuelas, instructores, padres, apoderados y amigos del Kenpo terminaron el año entrenando en un mismo tatami.</p>
+      <h4>Una clase para todos</h4>
+      <p>La mañana partió con una <strong>clase general</strong> abierta a todos los alumnos, sin importar su grado. Tras el calentamiento, el gimnasio completo trabajó en bloque: posturas, desplazamientos y técnicas de mano ejecutadas al unísono, con los cinturones negros mezclados entre los cinturones de color.</p>
+      <p>Luego el trabajo se dividió en estaciones, y cada grupo pudo probar algo distinto:</p>
+      <ul>
+        <li><strong>Bastones:</strong> ejercicios de bastón en parejas, con el maestro Vidal corrigiendo de cerca cada ángulo.</li>
+        <li><strong>Manoplas:</strong> combinaciones de golpes y patadas para trabajar potencia y distancia.</li>
+        <li><strong>Defensa personal:</strong> técnicas de control y defensa ante ataques con arma blanca, trabajadas con calma y precisión.</li>
+      </ul>
+      <h4>Clase especial para avanzados y cinturones negros</h4>
+      <p>Como anunciaba el programa, los <strong>alumnos avanzados y los cinturones negros</strong> tuvieron una <strong>clase personal con el maestro</strong>. En el video se ve a una larga fila de cinturones negros ejecutando una forma en perfecta sincronía, con el maestro al frente y la mirada de todo el gimnasio, celulares en mano, siguiendo cada movimiento.</p>
+      <div style="margin:0 0 1.6rem;text-align:center"><video controls playsinline preload="metadata" poster="/img/blog/encuentro-cierre-ivks-2026/video-kata.webp" style="width:100%;max-width:720px;aspect-ratio:848/478;border-radius:12px;background:#000"><source src="/img/blog/encuentro-cierre-ivks-2026/video-kata.mp4" type="video/mp4"></video><p style="margin:.5rem 0 0;font-size:.9rem;opacity:.75">Video: los cinturones negros en formación durante la clase especial</p></div>
+      <h4>Homenajes y recuerdos de un gran año</h4>
+      <p>El encuentro también tuvo espacio para la emoción. La profesora <button type="button" class="blog-link-inline" onclick="closeBlogModal(); openInstructorPorNombre('María Elena Araya')">María Elena Araya</button>, 6th Degree Black Belt «Professor of the Arts», y el maestro Vidal posaron con dos cuadros que recuerdan los <strong>diez años de historia</strong> de <button type="button" class="blog-link-inline" onclick="openBlogModal('kenpo-kids')">Kenpo Kids</button>, con una frase que resume el espíritu del taller: <em>«Un cinturón negro es un cinturón blanco que nunca se rindió»</em>.</p>
+      <p>También se firmaron los afiches conmemorativos <strong>IVKS 2026</strong>, con el lema <em>«El karate es práctica, sin práctica no hay karate»</em>, que el maestro Vidal mostró junto a la profesora María Elena Araya y al instructor <button type="button" class="blog-link-inline" onclick="closeBlogModal(); openInstructorPorNombre('Roberto Lorca')">Roberto Lorca Pacheco</button>, director del <button type="button" class="blog-link-inline" onclick="closeBlogModal(); openEscuelaFicha('lorca')">International Lorca Kenpo Studio</button> de Villa Los Héroes.</p>
+      <h4>La graduación</h4>
+      <p>El cierre fue, como anunciaba el afiche, la <strong>graduación de alumnos</strong>. Arrodillados en el tatami y con sus nuevos cinturones doblados frente a ellos, los graduados saludaron con respeto antes de anudárselos por primera vez. Después vino una última demostración de técnicas con el cinturón recién ganado, y cada uno recibió su <strong>certificado del International Vidal Kenpo Studio</strong>, entre aplausos de compañeros, instructores y familias.</p>
+      <p>A todos los que subieron de grado este sábado: felicitaciones. Ese cinturón nuevo es el resultado de un año de constancia, y también el punto de partida del que viene.</p>
+      <h4>Gracias a la familia del Kenpo</h4>
+      <p>La jornada terminó con fotos grupales de instructores, alumnos y familias, y con la sensación de haber cerrado el año como se debe: <strong>entrenando juntos</strong>. Gracias a cada escuela e instructor que llegó a Maipú, a los padres y apoderados que acompañan a sus hijos en cada clase, y a quienes registraron la jornada en fotos y video.</p>
+      <p>Saludos del maestro <strong>Roberto Vidal C.</strong>, 8th Degree Black Belt «Associate Master of the Arts» y representante IVKS/CKF para Chile y Sudamérica.</p>
+      <p><em>«El karate es práctica; sin práctica no hay karate».</em> 🔥 Fe · Espíritu · Disciplina 🔥</p>
+      <p>¿Quieres ser parte del próximo encuentro? Encuentra la escuela más cercana en <a href="#escuelas" class="blog-link-inline" onclick="closeBlogModal()">www.kenpochile.cl</a> y únete a la familia del Kenpo.</p>`
+  },
+  {
     id: 'que-comer-antes-y-despues-de-entrenar', cat: 'Bienestar', fecha: '2026-12-14',
     titulo: 'Qué comer antes y después de entrenar: energía para tu clase de Kenpo',
     img: 'img/blog/que-comer-antes-y-despues-de-entrenar/portada-thumb.jpg',
