@@ -5697,7 +5697,9 @@ const fiestas = (() => {
     const n = new Date(); y = n.getFullYear(); m = n.getMonth() + 1; d = n.getDate();
   }
   let modo = 'normal';
-  if (m === 12 && d >= 20 && d <= 26) modo = 'navidad';
+  // Inicio de Navidad: 20 de dic. Excepción 2026: desde el 16 de dic (pedido de Leonardo).
+  const inicioNavidad = y === 2026 ? 16 : 20;
+  if (m === 12 && d >= inicioNavidad && d <= 26) modo = 'navidad';
   else if ((m === 12 && d >= 27) || (m === 1 && d <= 2)) modo = 'nuevo';
   const forzado = new URLSearchParams(location.search).get('fiestas');
   if (forzado === 'navidad' || forzado === 'nuevo') modo = forzado;
