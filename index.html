@@ -4354,6 +4354,12 @@ footer {
   font-size: 0.95rem; font-weight: 700; letter-spacing: 0.12em;
   color: var(--accent); font-variant-numeric: tabular-nums;
 }
+@media (max-width: 768px) {
+  #hero.fx-on .hero-badge { margin-top: 26px; }
+  .fx-greeting { padding: 8px 12px; gap: 4px 8px; }
+  .fx-greeting-text { font-size: 0.9rem; letter-spacing: 0.03em; }
+  .fx-countdown { font-size: 0.85rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .fx-bursts { display: none; }
   .fx-bulb { animation: none; }
