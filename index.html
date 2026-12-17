@@ -4346,6 +4346,7 @@ footer {
 /* Computador en pantallas bajas: la columna central se baja por JS (ver "separarFranja");
    se acorta un poco el espacio bajo el lema y se oculta "deslizar" para que no choquen abajo. */
 #hero.fx-on.fx-shifted .hero-subtitle { margin-bottom: 2rem; }
+#hero.fx-on.fx-shifted .hero-orgs { margin-top: 1rem; }
 #hero.fx-on.fx-shifted .hero-scroll { display: none; }
 .fx-greeting {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
@@ -5801,16 +5802,20 @@ if (fiestas.modo !== 'normal') {
   // Computador: si la pantalla es baja, el contenido centrado sube hasta las luces. Se baja la
   // columna central lo justo para dejar un pequeño espacio bajo la guirnalda (en móvil lo hace el CSS).
   const heroEl = document.getElementById('hero');
-  const heroContent = heroEl.querySelector('.hero-content');
   const heroCenter = heroEl.querySelector('.hero-center');
-  const heroBadge = heroEl.querySelector('.hero-badge');
+  let corrimiento = 0;
   const separarFranja = () => {
-    if (window.matchMedia('(max-width: 768px)').matches) { heroCenter.style.transform = ''; heroEl.classList.remove('fx-shifted'); return; }
-    // offsetTop no considera transform; se mide 2 veces porque fx-shifted cambia un poco el alto.
-    const medir = () => Math.ceil(garland.offsetTop + 62 - (heroContent.offsetTop + heroBadge.offsetTop));
+    if (window.matchMedia('(max-width: 768px)').matches) { corrimiento = 0; heroCenter.style.transform = ''; heroEl.classList.remove('fx-shifted'); return; }
+    // La franja es lo primero de la columna central. Se descuenta el corrimiento ya aplicado y
+    // se mide 2 veces porque fx-shifted cambia un poco el alto de la columna.
+    const medir = () => {
+      const topCentro = heroCenter.getBoundingClientRect().top - heroEl.getBoundingClientRect().top - corrimiento;
+      return Math.ceil(garland.offsetTop + 62 - topCentro);
+    };
     heroEl.classList.toggle('fx-shifted', medir() > 0);
     const falta = medir();
-    heroCenter.style.transform = falta > 0 ? `translateY(${falta}px)` : '';
+    corrimiento = falta > 0 ? falta : 0;
+    heroCenter.style.transform = corrimiento ? `translateY(${corrimiento}px)` : '';
   };
   separarFranja();
   window.addEventListener('resize', separarFranja);
