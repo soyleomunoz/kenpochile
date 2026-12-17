@@ -4343,6 +4343,10 @@ footer {
   100% { opacity: 0; transform: scale(1.2); }
 }
 #hero.fx-on .hero-badge { margin-bottom: 1.1rem; }
+/* Computador en pantallas bajas: la columna central se baja por JS (ver "separarFranja");
+   se acorta un poco el espacio bajo el lema y se oculta "deslizar" para que no choquen abajo. */
+#hero.fx-on.fx-shifted .hero-subtitle { margin-bottom: 2rem; }
+#hero.fx-on.fx-shifted .hero-scroll { display: none; }
 .fx-greeting {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
   gap: 6px 12px;
@@ -5793,6 +5797,25 @@ if (fiestas.modo !== 'normal') {
   }
   garland.innerHTML = `<svg viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="rgba(245,166,35,0.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>` + bulbs;
   garland.hidden = false;
+
+  // Computador: si la pantalla es baja, el contenido centrado sube hasta las luces. Se baja la
+  // columna central lo justo para dejar un pequeño espacio bajo la guirnalda (en móvil lo hace el CSS).
+  const heroEl = document.getElementById('hero');
+  const heroContent = heroEl.querySelector('.hero-content');
+  const heroCenter = heroEl.querySelector('.hero-center');
+  const heroBadge = heroEl.querySelector('.hero-badge');
+  const separarFranja = () => {
+    if (window.matchMedia('(max-width: 768px)').matches) { heroCenter.style.transform = ''; heroEl.classList.remove('fx-shifted'); return; }
+    // offsetTop no considera transform; se mide 2 veces porque fx-shifted cambia un poco el alto.
+    const medir = () => Math.ceil(garland.offsetTop + 62 - (heroContent.offsetTop + heroBadge.offsetTop));
+    heroEl.classList.toggle('fx-shifted', medir() > 0);
+    const falta = medir();
+    heroCenter.style.transform = falta > 0 ? `translateY(${falta}px)` : '';
+  };
+  separarFranja();
+  window.addEventListener('resize', separarFranja);
+  window.addEventListener('load', separarFranja);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(separarFranja);
 
   // Saludo
   const greeting = document.getElementById('fxGreeting');
