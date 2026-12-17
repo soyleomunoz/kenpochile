@@ -4191,6 +4191,17 @@ footer {
 }
 .scroll-top svg { width: 18px; stroke: var(--text-main); fill: none; stroke-width: 2; }
 
+/* Móvil: en la portada se esconden los botones flotantes (WhatsApp, GestixPro, ayuda y
+   volver arriba) para no tapar el inicio; aparecen al deslizar más allá de la portada.
+   La clase mf-hide la pone y quita el JS "FLOTANTES EN MÓVIL"; sin JS se ven como siempre. */
+@media (max-width: 768px) {
+  .float-whatsapp, .float-dev, .nav-shortcuts-btn { transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+  html.mf-hide .float-whatsapp,
+  html.mf-hide .float-dev,
+  html.mf-hide .nav-shortcuts-btn,
+  html.mf-hide .scroll-top { opacity: 0 !important; visibility: hidden; pointer-events: none !important; }
+}
+
 #inicio {
   padding: 0;
   margin: 0;
@@ -4355,7 +4366,10 @@ footer {
   color: var(--accent); font-variant-numeric: tabular-nums;
 }
 @media (max-width: 768px) {
-  #hero.fx-on .hero-badge { margin-top: 26px; }
+  /* Móvil: el contenido empieza siempre bajo la guirnalda (termina ~125px) con un pequeño
+     espacio, y la portada crece si hace falta en vez de subir el contenido hacia las luces. */
+  #hero.fx-on { height: auto; min-height: 100vh; padding-top: 138px; }
+  #hero.fx-on .hero-content { padding-top: 0; }
   .fx-greeting { padding: 8px 12px; gap: 4px 8px; }
   .fx-greeting-text { font-size: 0.9rem; letter-spacing: 0.03em; }
   .fx-countdown { font-size: 0.85rem; }
@@ -4368,7 +4382,8 @@ footer {
 </style>
 <!-- Verificación de dominio en Meta: reemplaza CODIGO y quita los signos de comentario.
 <meta name="facebook-domain-verification" content="CODIGO"> -->
-<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style>
+<script>/* Móvil: flotantes ocultos desde el inicio en la portada (ver "FLOTANTES EN MÓVIL") */if(window.matchMedia&&matchMedia('(max-width: 768px)').matches)document.documentElement.classList.add('mf-hide');</script></head>
 <body>
 
 <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
@@ -5658,6 +5673,25 @@ document.querySelectorAll('[data-count-to]').forEach(el => countObserver.observe
     pos = (pos + 1) % order.length;
     frames[order[pos]].classList.add('is-active');
   }, 4500);
+})();
+
+// ── FLOTANTES EN MÓVIL: ocultos mientras la portada ocupa la parte baja de la pantalla ──
+(() => {
+  const hero = document.getElementById('hero');
+  const mq = window.matchMedia('(max-width: 768px)');
+  const root = document.documentElement;
+  let pending = false;
+  const update = () => {
+    pending = false;
+    // Se muestran cuando el final de la portada queda sobre la franja donde viven los botones.
+    const onHero = mq.matches && hero && hero.getBoundingClientRect().bottom > window.innerHeight - 170;
+    root.classList.toggle('mf-hide', !!onHero);
+  };
+  const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  if (mq.addEventListener) mq.addEventListener('change', schedule);
+  update();
 })();
 
 // ── NAVBAR ──
