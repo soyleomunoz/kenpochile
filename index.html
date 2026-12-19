@@ -5372,7 +5372,9 @@ footer {
     </div>
     <div class="footer-col">
       <h4>Navegación</h4>
-      <ul class="footer-links">
+      <!-- Se arma desde el menú principal (#navbar .nav-links) al cargar, así el footer siempre queda igual al menú.
+           La lista de abajo es solo respaldo por si el script no corre; no hace falta editarla a mano. -->
+      <ul class="footer-links" id="footerNav">
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#escuelas">Escuelas</a></li>
         <li><a href="#instructores">Members</a></li>
@@ -5380,8 +5382,22 @@ footer {
         <li><a href="#seminarios">Seminarios</a></li>
         <li><a href="#blogs">Blog</a></li>
         <li><a href="#programa-tecnico">Programa Técnico</a></li>
+        <li><a href="#actividades">Actividades</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
+      <script>
+      /* Footer "Navegación" = mismo menú principal, sin el botón destacado «Inscríbete» (lleva a Contacto). Un ítem nuevo en el menú aparece solo aquí. */
+      (function syncFooterNav() {
+        const ul = document.getElementById('footerNav');
+        const items = document.querySelectorAll('#navbar .nav-links a:not(.nav-cta)');
+        if (!ul || !items.length) return;
+        ul.replaceChildren(...Array.from(items, a => {
+          const li = document.createElement('li'), link = document.createElement('a');
+          link.href = a.getAttribute('href'); link.textContent = a.textContent.trim();
+          li.appendChild(link); return li;
+        }));
+      })();
+      </script>
     </div>
     <div class="footer-col">
       <h4>Links oficiales</h4>
