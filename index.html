@@ -1978,8 +1978,8 @@ button.escuela-icon:hover {
   letter-spacing: 0.05em; text-transform: uppercase;
 }
 
-/* ── QUIZ KENPO ── */
-#kenpogame {
+/* ── ACTIVIDADES (KenpoGame + Cápsulas de Bienestar) ── */
+#actividades {
   background:
     radial-gradient(ellipse 70% 55% at 94% 8%, rgba(228,87,46,0.26) 0%, transparent 60%),
     radial-gradient(ellipse 60% 50% at 4% 96%, rgba(245,166,35,0.16) 0%, transparent 55%),
@@ -2005,12 +2005,19 @@ button.escuela-icon:hover {
 @media (max-width: 760px) { .kg-promo { grid-template-columns: 1fr; padding: 1.5rem 1.3rem; } .kg-modal-scroll { padding: 1.4rem 1.1rem 1.6rem; } }
 @media (prefers-reduced-motion: reduce) { .kg-modal, .kg-modal-content { transition: none; } }
 /* ── CÁPSULAS DE BIENESTAR ── Mini app sin servidor: las respuestas viven solo en la pantalla, no se guardan ni se envían. */
-#bienestar {
-  background:
-    radial-gradient(ellipse 65% 55% at 6% 10%, rgba(245,166,35,0.16) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 96% 92%, rgba(228,87,46,0.22) 0%, transparent 55%),
-    linear-gradient(200deg,#14100D 0%,#1C130C 55%,#14100D 100%);
-}
+.act-grid { max-width: 1100px; margin: 2.5rem auto 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem; align-items: stretch; }
+.act-card { display: flex; flex-direction: column; background: var(--glass); border: 1px solid var(--border); border-radius: 14px; padding: 2rem 2.2rem;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.4); scroll-margin-top: 6rem; }
+.act-kicker { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--secondary); margin-bottom: .5rem; }
+.act-title { font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.2; color: var(--text-main); margin: 0 0 .8rem; }
+.act-title span { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.act-text { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.45; color: var(--text-muted); margin: 0 0 1.1rem; }
+.act-list { list-style: none; margin: 0 0 1.6rem; padding: 0; font-size: .98rem; line-height: 1.5; color: var(--text-main); }
+.act-list li { padding-left: 1.2rem; position: relative; margin-bottom: .45rem; }
+.act-list li::before { content: ''; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--secondary); }
+.act-cta { margin-top: auto; text-align: center; }
+.act-cta small { display: block; margin-top: .8rem; font-family: 'Rajdhani', sans-serif; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; color: var(--text-muted); }
+@media (max-width: 860px) { .act-grid { grid-template-columns: 1fr; gap: 1.4rem; } .act-card { padding: 1.6rem 1.3rem; } }
 .bn-h { font-family: 'Cinzel', serif; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; color: var(--text-main); margin: 0 0 .6rem; }
 .bn-p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.45; color: var(--text-muted); margin: 0 0 1rem; }
 .bn-points { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: .45rem; font-size: .95rem; color: var(--text-main); }
@@ -2041,7 +2048,7 @@ button.escuela-icon:hover {
 .bn-cta-blog span { font-size: .9rem; color: var(--text-muted); }
 .bn-cta-blog button { font: inherit; font-weight: 700; font-size: .9rem; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 8px; background: var(--primary); color: #14100D; cursor: pointer; }
 @media (max-width: 760px) { .bn-caps { grid-template-columns: 1fr; } }
-/* Con «Bienestar» el menú de escritorio suma un ítem: entre 1101 y 1280 px se ajusta el espaciado para que quepa en una línea,
+/* El menú de escritorio tiene un ítem «Actividades» (antes eran dos: KenpoGame y Bienestar): entre 1101 y 1280 px se ajusta el espaciado para que quepa en una línea,
    y bajo 1100 px se usa el menú desplegable (antes, entre 900 y 1100 px los ítems se partían o salían de la pantalla). */
 .nav-links a { white-space: nowrap; }
 @media (min-width: 1101px) and (max-width: 1280px) { .nav-links a { padding: .4rem .5rem; letter-spacing: .06em; } }
@@ -4468,8 +4475,7 @@ footer {
     <li><a href="#seminarios">Seminarios</a></li>
     <li><a href="#blogs">Blog</a></li>
     <li><a href="#programa-tecnico">Programa Técnico</a></li>
-    <li><a href="#kenpogame">KenpoGame</a></li>
-    <li><a href="#bienestar">Bienestar</a></li>
+    <li><a href="#actividades">Actividades</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contacto" class="nav-cta">Inscríbete</a></li>
   </ul>
@@ -4493,8 +4499,7 @@ footer {
   <a href="#seminarios" onclick="closeMobile()">Seminarios</a>
   <a href="#blogs" onclick="closeMobile()">Blog</a>
   <a href="#programa-tecnico" onclick="closeMobile()">Programa Técnico</a>
-  <a href="#kenpogame" onclick="closeMobile()">KenpoGame</a>
-  <a href="#bienestar" onclick="closeMobile()">Bienestar</a>
+  <a href="#actividades" onclick="closeMobile()">Actividades</a>
   <a href="#faq" onclick="closeMobile()">FAQ</a>
   <a href="#contacto" onclick="closeMobile()">Contacto</a>
 </div>
@@ -5158,21 +5163,39 @@ footer {
   </div>
 </section>
 
-<!-- KenpoGame -->
-<section id="kenpogame">
+<!-- Actividades: KenpoGame (izquierda) y Cápsulas de Bienestar (derecha). Los anclajes #kenpogame y #bienestar
+     quedan en cada tarjeta para que los enlaces antiguos (blog, WhatsApp, compartir) sigan funcionando. -->
+<section id="actividades">
   <div class="section-inner">
-    <div class="section-label">Entrena tu Kenpo</div>
-    <h2 class="section-title">Kenpo<span>Game</span></h2>
+    <div class="section-label">Aprende y entrena mejor</div>
+    <h2 class="section-title">Nuestras <span>Actividades</span></h2>
     <div class="divider"></div>
-    <p class="section-subtitle">Pon a prueba lo que sabes y aprende jugando. Elige si eres visitante o alumno y te haremos preguntas acordes a tu nivel.</p>
-    <div class="kg-promo">
-      <ul>
-        <li>10 preguntas con alternativas por partida</li>
-        <li>Preguntas de tu cinturón: técnicas, sets, formas y teoría</li>
-        <li>Si recién conoces el Kenpo: historia, filosofía y sistema de grados</li>
-        <li>Te explicamos la respuesta correcta después de cada pregunta</li>
-      </ul>
-      <div class="kg-promo-cta"><button type="button" class="btn-primary" data-kg-open>Jugar KenpoGame</button><small>Gratis · sin registro</small></div>
+    <p class="section-subtitle">Dos actividades gratis y sin registro: pon a prueba lo que sabes de kenpo y recibe consejos para cuidar tu cuerpo.</p>
+    <div class="act-grid">
+      <article id="kenpogame" class="act-card" aria-labelledby="actKgTitle">
+        <div class="act-kicker">Entrena tu Kenpo</div>
+        <h3 class="act-title" id="actKgTitle">Kenpo<span>Game</span></h3>
+        <p class="act-text">Pon a prueba lo que sabes y aprende jugando. Elige si eres visitante o alumno y te haremos preguntas acordes a tu nivel.</p>
+        <ul class="act-list">
+          <li>10 preguntas con alternativas por partida</li>
+          <li>Preguntas de tu cinturón: técnicas, sets, formas y teoría</li>
+          <li>Si recién conoces el Kenpo: historia, filosofía y sistema de grados</li>
+          <li>Te explicamos la respuesta correcta después de cada pregunta</li>
+        </ul>
+        <div class="act-cta"><button type="button" class="btn-primary" data-kg-open>Jugar KenpoGame</button><small>Gratis · sin registro</small></div>
+      </article>
+      <article id="bienestar" class="act-card" aria-labelledby="actBnTitle">
+        <div class="act-kicker">Cuida tu cuerpo, entrena mejor</div>
+        <h3 class="act-title" id="actBnTitle">Cápsulas de <span>Bienestar</span></h3>
+        <p class="act-text">Responde 5 preguntas rápidas y recibe consejos prácticos de entrenamiento, hábitos y descanso pensados para quienes practican kenpo y artes marciales.</p>
+        <ul class="act-list">
+          <li>Una rutina corta para hacer en casa, según tu nivel</li>
+          <li>Hábitos simples de hidratación y alimentación antes y después de clase</li>
+          <li>Descanso, respiración y foco para tus exámenes de grado</li>
+          <li>Versión especial para niñas y niños, para hacer con su apoderado</li>
+        </ul>
+        <div class="act-cta"><button type="button" class="btn-primary" data-bn-open>Descubrir mis cápsulas</button><small>Gratis · sin registro · tus respuestas no se guardan</small></div>
+      </article>
     </div>
   </div>
 </section>
@@ -5187,23 +5210,6 @@ footer {
 </div>
 
 <!-- Cápsulas de Bienestar (mini app sin servidor; abre en ventana emergente, igual que KenpoGame) -->
-<section id="bienestar">
-  <div class="section-inner">
-    <div class="section-label">Cuida tu cuerpo, entrena mejor</div>
-    <h2 class="section-title">Cápsulas de <span>Bienestar</span></h2>
-    <div class="divider"></div>
-    <p class="section-subtitle">Responde 5 preguntas rápidas y recibe consejos prácticos de entrenamiento, hábitos y descanso pensados para quienes practican kenpo y artes marciales.</p>
-    <div class="kg-promo">
-      <ul>
-        <li>Una rutina corta para hacer en casa, según tu nivel</li>
-        <li>Hábitos simples de hidratación y alimentación antes y después de clase</li>
-        <li>Descanso, respiración y foco para tus exámenes de grado</li>
-        <li>Versión especial para niñas y niños, para hacer con su apoderado</li>
-      </ul>
-      <div class="kg-promo-cta"><button type="button" class="btn-primary" data-bn-open>Descubrir mis cápsulas</button><small>Gratis · sin registro · tus respuestas no se guardan</small></div>
-    </div>
-  </div>
-</section>
 <div id="bienestarModal" class="kg-modal" role="dialog" aria-modal="true" aria-labelledby="bnTitle">
   <div class="kg-modal-content">
     <button type="button" class="lightbox-close" data-bn-close aria-label="Cerrar"><svg class="icon"><use href="#icon-x"/></svg></button>
@@ -6078,7 +6084,7 @@ document.addEventListener('keydown', e => {
 // de cada sección (que no distinguen Ctrl en ↑ ↓) no reaccionen al mismo evento.
 (function initSectionKeyboardNav() {
   const SECTION_IDS = ['inicio', 'institucional', 'cita-ed-parker', 'escuelas', 'instructores',
-    'maestros', 'cita-vidal', 'seminarios', 'blogs', 'programa-tecnico', 'videos', 'faq', 'contacto'];
+    'maestros', 'cita-vidal', 'seminarios', 'blogs', 'programa-tecnico', 'actividades', 'videos', 'faq', 'contacto'];
   function isTypingTarget(el) {
     return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
   }
