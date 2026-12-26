@@ -5789,12 +5789,32 @@ const fiestas = (() => {
   const inicioNavidad = y === 2026 ? 16 : 20;
   if (m === 12 && d >= inicioNavidad && d <= 26) modo = 'navidad';
   else if ((m === 12 && d >= 27) || (m === 1 && d <= 2)) modo = 'nuevo';
-  const forzado = new URLSearchParams(location.search).get('fiestas');
+  // El parámetro ?fiestas= manda; si no hay, vale la elección hecha con 3 clics en el logo (sessionStorage).
+  let guardado = null; try { guardado = sessionStorage.getItem('kc_fiestas'); } catch (e) {}
+  const forzado = new URLSearchParams(location.search).get('fiestas') || guardado;
   if (forzado === 'navidad' || forzado === 'nuevo') modo = forzado;
   else if (forzado === 'off') modo = 'normal';
   // Año que se celebra: en diciembre es el siguiente; el 1 y 2 de enero, el actual.
   const anio = m === 12 ? y + 1 : y;
   return { modo, anio };
+})();
+
+// ── FIESTAS manual: 3 clics seguidos en el logo del menú cambian el modo: Navidad → Año Nuevo → sin festividad → Navidad…
+// (avanza desde el modo actual; la elección dura mientras la pestaña esté abierta y no cambia la fecha automática).
+(() => {
+  const logo = document.querySelector('nav .nav-logo');
+  if (!logo) return;
+  const orden = ['navidad', 'nuevo', 'normal'];
+  let clics = 0, t = 0;
+  logo.addEventListener('click', (e) => {
+    clics = (Date.now() - t < 800) ? clics + 1 : 1; t = Date.now();
+    if (clics < 3) return;
+    clics = 0; e.preventDefault();
+    const sig = orden[(orden.indexOf(fiestas.modo) + 1) % orden.length];
+    try { sessionStorage.setItem('kc_fiestas', sig === 'normal' ? 'off' : sig); } catch (err) { return; }
+    history.replaceState(null, '', location.pathname + location.hash); // quita ?fiestas= si lo había
+    location.reload();
+  });
 })();
 
 // ── PARTICLES (se omiten/reducen con reduced-motion) ──
